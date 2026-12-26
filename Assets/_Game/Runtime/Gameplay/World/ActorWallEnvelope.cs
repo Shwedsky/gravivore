@@ -11,6 +11,13 @@ namespace Gravivore.Gameplay.World
         private int _mask;
         public float Radius => _radius;
         public void Configure(float radius, int wallMask) { _radius = Mathf.Max(0, radius); _mask = wallMask; }
+        public bool BlocksStrike(Vector3 origin, Vector3 target)
+        {
+            var height = Vector3.up * .55f;
+            return _mask != 0 && Physics.Linecast(origin + height, target + height,
+                _mask, QueryTriggerInteraction.Ignore);
+        }
+
         public Vector3 Resolve(Vector3 position, Vector3 step)
         {
             if (_radius <= 0 || _mask == 0) return step;
