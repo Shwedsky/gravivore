@@ -56,6 +56,32 @@ namespace Gravivore.Tests.PlayMode
             Assert.That(_walker.radius, Is.EqualTo(.42f).Within(.001f));
             Assert.That(_walker.height, Is.EqualTo(1.4f).Within(.001f));
         }
+        [UnityTest] public IEnumerator StrongPackAnchorsClearTheLiveChamberCompound()
+        {
+            yield return Load();
+            var world = _scene.Root.WorldPresenter;
+            var boxes = world.GameplayRoot.Find("Architectural collision").GetComponentsInChildren<BoxCollider>(true);
+            Assert.AreEqual(25, boxes.Length);
+            Physics.SyncTransforms();
+            var checkedAnchors = 0;
+            foreach (var spot in _scene.Root.StrongSpots)
+            {
+                // ArcDrone and Carrier visual radii from HostileMotion plus the wall envelope skin.
+                var clearance = (spot.Region == StrongOrdinaryRegion.Elite ? .85f : 1.3f) + .02f;
+                var offsets = world.Layout.GetStrongOffsets(spot.Id);
+                Assert.IsNotNull(offsets, spot.Id);
+                foreach (var offset in offsets)
+                {
+                    var centre = spot.Position + offset + Vector3.up * .55f;
+                    foreach (var box in boxes)
+                        Assert.Greater(Vector3.Distance(centre, box.ClosestPoint(centre)), clearance,
+                            $"{spot.Id} at {offset} intersects {box.name}");
+                    checkedAnchors++;
+                }
+            }
+            Assert.AreEqual(16, checkedAnchors);
+        }
+
         [UnityTest] public IEnumerator ActualG0CannotCrossSolidMachineryAndCanTraverseAroundIt()
         {
             yield return Load();

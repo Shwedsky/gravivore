@@ -16,6 +16,10 @@ namespace Gravivore.Tests.EditMode
         {
             var world = AssetDatabase.LoadAssetAtPath<Chapter01WorldDefinition>("Assets/_Game/Content/Definitions/S08_Chapter01World.asset");
             var layout = world.Layout; Assert.NotNull(layout); layout.ValidateOrThrow();
+            var source = Chapter01BlueprintWorldBuilder.ReadLayout().route;
+            Assert.AreEqual(layout.RoutePointCount, source.Length);
+            for (var i = 0; i < source.Length; i++)
+                Assert.AreEqual(layout.GetRoutePoint(i), source[i], $"Route drift at {i}");
             for (var i=1;i<layout.RoutePointCount;i++)
             {
                 var a=layout.GetRoutePoint(i-1); var b=layout.GetRoutePoint(i);
