@@ -256,7 +256,13 @@ namespace Gravivore.Gameplay.Enemies
                     _playerStats.DerivedStats,
                     _configuration)
                 : _configuration.Behavior.AggroRadius;
-            var decision = _brain.Tick(deltaTime, true, offset.magnitude, proactiveAggroRadius);
+            var distance = offset.magnitude;
+            var behavior = _configuration.Behavior;
+            // Tick subtracts this step before resolving a strike. Check cover on the
+            // expiry frame too, but skip physics while damage is on cooldown.
+            var clear = distance > behavior.AttackRange || _brain.AttackCooldown > deltaTime ||
+                !_wallEnvelope.BlocksStrike(transform.position, transform.position + offset);
+            var decision = _brain.Tick(deltaTime, true, distance, proactiveAggroRadius, clear);
             if (decision.State==OrdinaryEnemyBrainState.Idle)
             {
                 var ambientStep=_ambient.Step(transform.position,deltaTime,_ambientSettings);
@@ -269,7 +275,7 @@ namespace Gravivore.Gameplay.Enemies
             if (decision.ShouldApproach && offset.sqrMagnitude > Mathf.Epsilon)
             {
                 var direction = offset.normalized;
-                _body.Move(_wallEnvelope.Resolve(transform.position, direction * (_configuration.MoveSpeed * deltaTime)));
+                _body.Move(_wallEnvelope.Resolve(transform.position, direction * behavior.ApproachTravel(distance, _configuration.MoveSpeed * deltaTime)));
                 transform.rotation = Quaternion.LookRotation(direction, Vector3.up);
             }
 

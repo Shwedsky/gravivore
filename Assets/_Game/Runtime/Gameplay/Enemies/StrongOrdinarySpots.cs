@@ -49,7 +49,8 @@ namespace Gravivore.Gameplay.Enemies
         public float BaseRespawnSeconds { get; }
         public AdaptiveRespawnPolicy PressurePolicy { get; }
 
-        public SpawnSpotRuntimeConfiguration CreateSpawnConfiguration(in SpawnSpotRuntimeConfiguration ordinary)
+        public SpawnSpotRuntimeConfiguration CreateSpawnConfiguration(in SpawnSpotRuntimeConfiguration ordinary,
+            ChapterWorldLayoutDefinition layout = null)
         {
             var source = ordinary.Enemy;
             var enemy = new EnemyRuntimeConfiguration(source.Id, source.MaximumHitPoints * HealthMultiplier,
@@ -57,7 +58,8 @@ namespace Gravivore.Gameplay.Enemies
                 source.TargetPointHeight, new EnemyBehaviorParameters(source.Behavior.AggroRadius,
                     source.Behavior.AggroReleaseRadius, source.Behavior.AttackRange,
                     source.Behavior.AttackInterval * .9f, source.Behavior.Aggression));
-            return new SpawnSpotRuntimeConfiguration(Id, enemy, Position, ordinary.AnchorOffsets,
+            return new SpawnSpotRuntimeConfiguration(Id, enemy, Position,
+                layout?.GetStrongOffsets(Id) ?? ordinary.AnchorOffsets,
                 SpawnPopulationPolicy.MinimumAllowedPopulation, ordinary.MinimumPlayerDistance,
                 BaseRespawnSeconds, BaseRespawnSeconds, PressurePolicy, RewardMultiplier, ordinary.WaveCooldownSeconds);
         }
