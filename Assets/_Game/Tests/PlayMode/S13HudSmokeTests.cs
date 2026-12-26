@@ -167,6 +167,37 @@ namespace Gravivore.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator FirstClearRecoveredBeforeHudWaitsForModalAndShowsOnlyOnce()
+        {
+            var root = CreateModalRoot(out _, out var modal);
+            var owner = new object();
+            Assert.IsTrue(modal.TryOpen(owner));
+            var state = new BossCompletionState("custodian-m0");
+            Assert.IsTrue(state.TryRecordDefeat("custodian-m0", Vector3.zero));
+            var completion = new GameObject("Recovered Completion", typeof(ChapterCompletionPresenter))
+                .GetComponent<ChapterCompletionPresenter>();
+            try
+            {
+                completion.Initialize(state, CreateStats(), root.GetComponent<RectTransform>(), modal, recoveredFirstClear: true);
+                Assert.IsFalse(completion.IsVisible);
+                modal.Close(owner);
+                Assert.IsTrue(completion.IsVisible);
+                completion.ContinueExploring();
+                Assert.IsTrue(modal.TryOpen(owner));
+                modal.Close(owner);
+                Assert.IsFalse(completion.IsVisible);
+            }
+            finally
+            {
+                completion.Shutdown();
+                modal.Dispose();
+                UnityEngine.Object.Destroy(root);
+                UnityEngine.Object.Destroy(completion.gameObject);
+            }
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator RestoredCompletionStaysHiddenWhileLiveDefeatOpens()
         {
             var root = CreateModalRoot(out _, out var modal);
