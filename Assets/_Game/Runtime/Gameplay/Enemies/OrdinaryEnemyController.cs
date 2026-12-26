@@ -258,7 +258,9 @@ namespace Gravivore.Gameplay.Enemies
                 : _configuration.Behavior.AggroRadius;
             var distance = offset.magnitude;
             var behavior = _configuration.Behavior;
-            var clear = distance > behavior.AttackRange ||
+            // Tick subtracts this step before resolving a strike. Check cover on the
+            // expiry frame too, but skip physics while damage is on cooldown.
+            var clear = distance > behavior.AttackRange || _brain.AttackCooldown > deltaTime ||
                 !_wallEnvelope.BlocksStrike(transform.position, transform.position + offset);
             var decision = _brain.Tick(deltaTime, true, distance, proactiveAggroRadius, clear);
             if (decision.State==OrdinaryEnemyBrainState.Idle)
