@@ -39,7 +39,7 @@ namespace Gravivore.Presentation.UI
             _toggle = HudUiFactory.CreateButton(_panel,"Equip Weapon",new Vector2(.08f,.18f),new Vector2(.92f,.28f),"",ToggleWeapon);
             HudUiFactory.CreateButton(_panel,"Back",new Vector2(.08f,.05f),new Vector2(.92f,.14f),"НАЗАД",Close);
             _panel.gameObject.SetActive(false);
-            _toast = HudUiFactory.CreatePanel(hudRoot,"Weapon Loot Toast",new Vector2(.08f,.50f),new Vector2(.92f,.62f),HudUiFactory.PanelColor);
+            _toast = HudUiFactory.CreatePanel(hudRoot,"Weapon Loot Toast",new Vector2(.08f,.23f),new Vector2(.92f,.35f),HudUiFactory.PanelColor);
             _toastText = HudUiFactory.CreateText(_toast,"Loot",new Vector2(.04f,.06f),new Vector2(.96f,.94f),"",26,TextAnchor.MiddleCenter,HudUiFactory.AccentColor);
             _toast.gameObject.AddComponent<CanvasGroup>().blocksRaycasts=false; _toast.gameObject.SetActive(false);
             service.InventoryChanged += InventoryChanged; service.EquipmentGranted += Granted;

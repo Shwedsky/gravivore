@@ -15,6 +15,12 @@ namespace Gravivore.Tests.EditMode
             try
             {
                 Physics.SyncTransforms();var envelope=new ActorWallEnvelope();envelope.Configure(1,1<<wall.layer);
+                Assert.IsTrue(envelope.BlocksStrike(Vector3.zero, Vector3.right * 4f));
+                Assert.IsFalse(envelope.BlocksStrike(Vector3.zero, Vector3.forward));
+                wall.GetComponent<BoxCollider>().isTrigger = true;
+                Assert.IsFalse(envelope.BlocksStrike(Vector3.zero, Vector3.right * 4f));
+                wall.GetComponent<BoxCollider>().isTrigger = false;
+                Physics.SyncTransforms();
                 var motion=envelope.Resolve(Vector3.zero,new Vector3(4,0,1));
                 Assert.That(motion.x,Is.LessThan(.92f));Assert.That(motion.z,Is.GreaterThan(.2f));Assert.That(motion.y,Is.EqualTo(0));
             }
