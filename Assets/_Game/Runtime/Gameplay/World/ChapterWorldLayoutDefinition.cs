@@ -32,6 +32,23 @@ namespace Gravivore.Gameplay.World
         [SerializeField] private WorldLayoutVolume[] _blockers = Array.Empty<WorldLayoutVolume>();
         [SerializeField] private Vector3[] _route = Array.Empty<Vector3>();
         [SerializeField] private Vector3[] _strongSpotPositions = Array.Empty<Vector3>();
+        [Serializable]
+        public sealed class StrongFormation
+        {
+            public string id;
+            public Vector3[] offsets;
+        }
+
+        [SerializeField] private StrongFormation[] _strongFormations = Array.Empty<StrongFormation>();
+
+        // An absent override inherits the source pack's formation.
+        public Vector3[] GetStrongOffsets(string spotId)
+        {
+            foreach (var formation in _strongFormations)
+                if (formation.id == spotId) return formation.offsets;
+            return null;
+        }
+
         public System.Collections.Generic.IReadOnlyList<Vector3> StrongSpotPositions => _strongSpotPositions;
         public int SurfaceCount => _surfaces.Length;
         public int BlockerCount => _blockers.Length;
@@ -77,6 +94,11 @@ namespace Gravivore.Gameplay.World
                 volume.ValidateOrThrow();
                 if (!ids.Add(volume.Id)) throw new InvalidOperationException("Duplicate world volume id: " + volume.Id);
             }
+            var formationIds = new System.Collections.Generic.HashSet<string>(StringComparer.Ordinal);
+            foreach (var formation in _strongFormations)
+                if (formation == null || string.IsNullOrWhiteSpace(formation.id) || !formationIds.Add(formation.id) ||
+                    formation.offsets == null || formation.offsets.Length == 0)
+                    throw new InvalidOperationException("Strong formations require unique spot IDs and offsets.");
             foreach (var point in _route)
                 if (!IsClear(point, 1f)) throw new InvalidOperationException("Traversal route intersects architecture or lacks ground.");
         }

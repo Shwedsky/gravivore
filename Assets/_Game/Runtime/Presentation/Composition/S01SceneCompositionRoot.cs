@@ -247,6 +247,8 @@ namespace Gravivore.Presentation.Composition
             StartupPhase("world/blockers/gates");
             InitializeQuests(questCatalog, worldConfiguration);
             InitializeWorld(worldConfiguration);
+            // Attach may finish a pending first clear before the HUD subscribes.
+            var bossDefeatedAtLoad = BossCompletion.IsDefeated;
             Chapter1Encounters.Attach(MagnetarGuard, CustodianBoss, Quests);
             MarkerAuthority = new Chapter1WorldMarkerAuthority(Chapter1Encounters.Encounters, StrongSpots);
             MapMarkers = new Chapter1WorldMarkerMapAdapter(PlayerObject.transform, EnemyPopulation,
@@ -299,7 +301,7 @@ namespace Gravivore.Presentation.Composition
                 BossCompletion,
                 _profileSession.State.Offline,
                 _saveOfflineDefinition.Configuration.AutosaveDelaySeconds);
-            InitializeS13Hud(uiTouchExclusion, topTouchExclusion);
+            InitializeS13Hud(uiTouchExclusion, topTouchExclusion, !bossDefeatedAtLoad && BossCompletion.IsDefeated);
             if (_visualEnvironment?.Definition.WeaponPrefab != null)
             {
                 PlayerObject.AddComponent<Gravivore.Presentation.Player.WeaponEquipmentPresenter>().Initialize(Equipment, PlayerObject.GetComponent<PlayerEvolutionView>(), _gravityLashVfx, _visualEnvironment.Definition.WeaponPrefab);
@@ -473,7 +475,8 @@ namespace Gravivore.Presentation.Composition
             uiTouchExclusion.Initialize(new[] { exclusionTransform });
         }
 
-        private void InitializeS13Hud(UiTouchExclusion uiTouchExclusion, RectTransform topTouchExclusion)
+        private void InitializeS13Hud(UiTouchExclusion uiTouchExclusion, RectTransform topTouchExclusion,
+            bool recoveredFirstClear)
         {
             var healthObject = new GameObject("Player Health HUD", typeof(PlayerHealthHudPresenter));
             healthObject.transform.SetParent(transform, false);
@@ -516,7 +519,7 @@ namespace Gravivore.Presentation.Composition
             var completionObject = new GameObject("Chapter Completion", typeof(ChapterCompletionPresenter));
             completionObject.transform.SetParent(transform, false);
             ChapterCompletion = completionObject.GetComponent<ChapterCompletionPresenter>();
-            ChapterCompletion.Initialize(BossCompletion, PlayerStats, _hudRoot, _hudModal);
+            ChapterCompletion.Initialize(BossCompletion, PlayerStats, _hudRoot, _hudModal, recoveredFirstClear);
 
             uiTouchExclusion.Initialize(new[]
             {
@@ -923,9 +926,10 @@ namespace Gravivore.Presentation.Composition
             for (var i = 0; i < StrongSpots.Count; i++)
             {
                 var source = ordinary[StrongSpots[i].Region == StrongOrdinaryRegion.Elite ? 3 : 4];
-                configurations[ordinary.Length + i] = StrongSpots[i].CreateSpawnConfiguration(source);
+                var pack = StrongSpots[i].CreateSpawnConfiguration(source, _worldDefinition.Layout);
+                configurations[ordinary.Length + i] = pack;
                 var anchorRadius = 0f;
-                foreach (var anchor in source.AnchorOffsets)
+                foreach (var anchor in pack.AnchorOffsets)
                     anchorRadius = Mathf.Max(anchorRadius, new Vector2(anchor.x, anchor.z).magnitude);
                 // Keep an admission band beyond the safe-return footprint, before proximity culling.
                 _strongActivationRadii[i] = source.Enemy.Behavior.AggroReleaseRadius + source.MinimumPlayerDistance + anchorRadius;

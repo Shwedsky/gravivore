@@ -28,6 +28,7 @@ namespace Gravivore.Editor.VisualIntegration
             public Vector3 groundCenter, eliteEncounterPosition; public Vector2 groundSize;
             public Sector[] sectors; public Volume[] surfaces, blockers;
             public Vector3[] route, strongSpotPositions;
+            public ChapterWorldLayoutDefinition.StrongFormation[] strongFormations;
         }
         [Serializable] private sealed class WorldAudit
         {
@@ -276,6 +277,18 @@ namespace Gravivore.Editor.VisualIntegration
             {
                 var array = data.FindProperty(pair.Item1); array.arraySize = pair.Item2.Length;
                 for (var i = 0; i < array.arraySize; i++) array.GetArrayElementAtIndex(i).vector3Value = pair.Item2[i];
+            }
+            var formations = data.FindProperty("_strongFormations");
+            formations.arraySize = layout.strongFormations?.Length ?? 0;
+            for (var i = 0; i < formations.arraySize; i++)
+            {
+                var entry = formations.GetArrayElementAtIndex(i);
+                var source = layout.strongFormations[i];
+                entry.FindPropertyRelative("id").stringValue = source.id;
+                var offsets = entry.FindPropertyRelative("offsets");
+                offsets.arraySize = source.offsets.Length;
+                for (var j = 0; j < offsets.arraySize; j++)
+                    offsets.GetArrayElementAtIndex(j).vector3Value = source.offsets[j];
             }
             data.ApplyModifiedPropertiesWithoutUndo(); asset.ValidateOrThrow(); return asset;
         }

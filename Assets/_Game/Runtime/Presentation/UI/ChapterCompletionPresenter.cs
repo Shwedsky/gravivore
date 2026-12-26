@@ -24,7 +24,8 @@ namespace Gravivore.Presentation.UI
             BossCompletionState completion,
             PlayerStatsState stats,
             RectTransform hudRoot,
-            HudModalController modal)
+            HudModalController modal,
+            bool recoveredFirstClear = false)
         {
             _completion = completion ?? throw new ArgumentNullException(nameof(completion));
             _stats = stats ?? throw new ArgumentNullException(nameof(stats));
@@ -87,6 +88,7 @@ namespace Gravivore.Presentation.UI
 #endif
             _stats.StatChanged += HandleStatChanged;
             _modal.Available += HandleModalAvailable;
+            if (recoveredFirstClear && _completion.IsDefeated) RequestShow();
         }
 
         public void ContinueExploring()
