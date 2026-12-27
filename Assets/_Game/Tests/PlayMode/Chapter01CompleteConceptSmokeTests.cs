@@ -21,6 +21,21 @@ namespace Gravivore.Tests.PlayMode
 
     public sealed class Chapter01CompleteConceptSmokeTests
     {
+        // UBA returns PlayMode XML. Use only in-memory PNGs from this invocation.
+        // No filesystem scan, network upload, Unity console logging, or player build dependency.
+        internal static bool CaptureReview => Application.isEditor && Application.isBatchMode &&
+            !string.IsNullOrEmpty(System.Environment.GetEnvironmentVariable("UCB_BUILD_NUMBER"));
+
+        internal static void ReviewFrame(string id, byte[] png)
+        {
+            if (!CaptureReview || png.Length > 1600000) return;
+            using (var sha = System.Security.Cryptography.SHA256.Create())
+            {
+                var digest = BitConverter.ToString(sha.ComputeHash(png)).Replace("-", "").ToLowerInvariant();
+                TestContext.Out.WriteLine($"GRAVIVORE_PLAYMODE_PNG {id} {digest} {Convert.ToBase64String(png)}");
+            }
+        }
+
         private const string Output="docs/history/implementation-passes/chapter01-complete-concept";
         private CanonicalSceneTestScope _scene;
         [UnityTearDown] public IEnumerator Cleanup(){if(_scene!=null)yield return _scene.Cleanup();}
@@ -49,13 +64,27 @@ namespace Gravivore.Tests.PlayMode
                 Move(Positions[i]);yield return new WaitForSeconds(1);
                 UnityEngine.Camera.main.GetComponent<PortraitFollowCamera>().SnapToTarget();
                 var name=(i/3+1).ToString("D2")+"_"+Ids[i/3]+"_"+new[]{"entry","centre","machine"}[i%3];
-                Capture(name,true);Capture(name,false);records.Add(MeasureVisibility(name));
+                var frame = Capture(name,true);
+                Capture(name,false);records.Add(MeasureVisibility(name));
+                if (i == 0 || i == 16 || i == 19 || i == 22) ReviewFrame(name, frame);
             }
             foreach(var z in new[]{-19.5f,3f,21f,32f,43f,65})
             {Move(new Vector3(0,0,z));yield return null;Capture("link_"+z.ToString(System.Globalization.CultureInfo.InvariantCulture),true);Capture("link_"+z.ToString(System.Globalization.CultureInfo.InvariantCulture),false);}
             root.MapIntegration.MapPresenter.OpenExpanded();Capture("chapter_minimap",true);root.MapIntegration.MapPresenter.CloseExpanded();
             Directory.CreateDirectory(Output+"/verification");File.WriteAllText(Output+"/verification/player-silhouette.json",JsonUtility.ToJson(new VisibilityReport{samples=records.ToArray()},true));
             foreach(var sample in records)Assert.That(sample.fraction,Is.GreaterThanOrEqualTo(.72f),sample.position+" architecture hides the player silhouette");
+            if (CaptureReview)
+            {
+                // Same portrait follow camera and HUD as the sector samples, on the service route.
+                foreach (var point in new[] { new Vector3(12,0,58), new Vector3(17,0,54) })
+                {
+                    Move(point);
+                    yield return new WaitForSeconds(1);
+                    UnityEngine.Camera.main.GetComponent<PortraitFollowCamera>().SnapToTarget();
+                    var id = point.z == 58 ? "chamber-route" : "strong-elite-east";
+                    ReviewFrame(id, Capture(id,true));
+                }
+            }
         }
         private Visibility MeasureVisibility(string position)
         {

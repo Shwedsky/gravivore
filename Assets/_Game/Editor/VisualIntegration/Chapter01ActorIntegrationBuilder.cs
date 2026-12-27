@@ -103,7 +103,7 @@ namespace Gravivore.Editor.VisualIntegration
                         Block = actor == "Warden" ? "Block" : "Hit",
                         Windup = actor == "Magnetar" ? "Charge" : actor == "Custodian" ? "Telegraph" : "Attack",
                         Release = actor == "Magnetar" ? "Vent" : "Attack",
-                        VisualRadius = new[] { .76f, 1.46f, 1.17f, .85f, 1.30f, 2.11f, 2.98f }[i],
+                        VisualRadius = new[] { 1.06f, 1.46f, 1.27f, .85f, 1.30f, 2.11f, 2.98f }[i],
                         MaximumWallOffset = new[] { .43f, 1.08f, .71f, .51f, .8f, 1.48f, 2f }[i]
                         ,TurnDegreesPerSecond = new[] { 540f, 360f, 240f, 420f, 150f, 180f, 180f }[i]
                     };

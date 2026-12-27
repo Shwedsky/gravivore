@@ -78,8 +78,9 @@ namespace Gravivore.Presentation.Assets
         }
 
         public string ActiveId => _activeId;
+        // The selected model's rig is a child of the still-inactive pooled actor during Apply.
         public float WallEnvelopeRadius => _binding.ActiveModel == null ? 0 :
-            _catalog.HostilePresentation?.Get(_binding.ActiveModel.GetComponentInChildren<Animator>()?.runtimeAnimatorController)?.VisualRadius ?? 0;
+            _catalog.HostilePresentation?.Get(_binding.ActiveModel.GetComponentInChildren<Animator>(true)?.runtimeAnimatorController)?.VisualRadius ?? 0;
     }
 
     public static class S15VisualFactory

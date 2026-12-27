@@ -17,8 +17,15 @@ namespace Gravivore.Tests.EditMode
             Assert.IsNotNull(prefab);
             var material = AssetDatabase.LoadAssetAtPath<Material>(Root + "Materials/ScoutE.mat");
             Assert.IsNotNull(material);
-            foreach (var texture in new[] { "_BaseMap", "_MetallicGlossMap", "_EmissionMap" })
+            foreach (var texture in new[] { "_BaseMap", "_MetallicGlossMap", "_EmissionMap", "_BumpMap", "_OcclusionMap" })
                 StringAssert.StartsWith(Root + "Textures/ScoutE_", AssetDatabase.GetAssetPath(material.GetTexture(texture)));
+            foreach (var slot in new[] { "_BumpMap", "_OcclusionMap" })
+            {
+                var path = AssetDatabase.GetAssetPath(material.GetTexture(slot));
+                var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+                Assert.IsFalse(importer.sRGBTexture, path);
+                Assert.AreEqual(slot == "_BumpMap" ? TextureImporterType.NormalMap : TextureImporterType.Default, importer.textureType, path);
+            }
 
             var animator = prefab.GetComponentInChildren<Animator>(true);
             Assert.IsNotNull(animator.avatar);

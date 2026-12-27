@@ -114,9 +114,26 @@ namespace Gravivore.Tests.PlayMode
             }
             foreach (var spot in root.StrongSpots) Assert.IsTrue(visited[Cell(spot.Position)], spot.Id + " requires a complete capsule corridor.");
             body.enabled = false; body.transform.position = root.MagnetarGuard.transform.position+Vector3.back*5; body.enabled = true;
+            Physics.SyncTransforms();
+            var shortcutOrigin = body.transform.position;
+            Assert.IsTrue(Physics.CapsuleCast(shortcutOrigin + Vector3.up * .5f, shortcutOrigin + Vector3.up * .9f,
+                body.radius, Vector3.right, out var hit, 18f, LayerMask.GetMask("HardBlocker"), QueryTriggerInteraction.Ignore));
+            Assert.IsTrue(hit.collider.transform.IsChildOf(root.WorldPresenter.GameplayRoot.Find("Architectural collision")), hit.collider.name);
             for (var i = 0; i < 72; i++) body.Move(Vector3.right * .25f);
-            Assert.That(body.transform.position.x, Is.EqualTo(18).Within(.25f), "Visible service portal must be traversable with the real controller, including its ground/skin tolerance.");
-            Assert.That(body.transform.position.z, Is.EqualTo(root.MagnetarGuard.transform.position.z-5).Within(.08f));
+            Assert.Less(body.transform.position.x, 11f, "Direct shortcut crosses the chamber " + hit.collider.name);
+
+            // Start a separate continuous traversal on the authored northern service approach.
+            body.enabled = false; body.transform.position = new Vector3(0, shortcutOrigin.y, 54); body.enabled = true;
+            Physics.SyncTransforms();
+            foreach (var target in new[] { new Vector3(4, shortcutOrigin.y, 58), new Vector3(18, shortcutOrigin.y, 58), new Vector3(17, shortcutOrigin.y, 54) })
+            {
+                var delta = target - body.transform.position;
+                delta.y = 0;
+                var steps = Mathf.CeilToInt(delta.magnitude / .25f);
+                for (var step = 0; step < steps; step++) body.Move(delta / steps);
+                Assert.That(body.transform.position.x, Is.EqualTo(target.x).Within(.25f), "East service portal " + target);
+                Assert.That(body.transform.position.z, Is.EqualTo(target.z).Within(.08f), "East service portal " + target);
+            }
         }
         private sealed class TestInput : IMovementInput { public Vector2 Movement { get; set; } }
         [UnityTest] public IEnumerator HealthAndRewardPreviewReadAuthority_DamageUsesResolvedResult_DeathRewardsExactlyOnce()

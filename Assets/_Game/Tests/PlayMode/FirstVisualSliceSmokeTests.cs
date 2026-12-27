@@ -50,7 +50,7 @@ namespace Gravivore.Tests.PlayMode
             Assert.IsEmpty(root.VisualEnvironment.GetComponentsInChildren<Collider>(true));
             Assert.That(root.PlayerObject.GetComponent<CharacterController>().radius, Is.EqualTo(.42f));
             Assert.That(root.PlayerObject.GetComponent<CharacterController>().height, Is.EqualTo(1.4f));
-            Assert.That(root.WorldPresenter.EnvironmentBlockerCount, Is.EqualTo(root.WorldPresenter.Layout != null ? root.WorldPresenter.Layout.BlockerCount : 2 + root.VisualEnvironment.SliceObstacleCount));
+            Chapter01ProductionSmokeTests.AssertEnvironmentAuthority(root);
             // The main approach, strong-spot and elite centres remain reachable when the normal gate unlocks.
             root.WorldPresenter.EliteGate.SetLocked(false); root.WorldPresenter.BossGate.SetLocked(false); Physics.SyncTransforms();
             for (var z = Mathf.CeilToInt(root.WorldPresenter.Configuration.EliteGate.Position.z-1); z < root.WorldPresenter.Configuration.BossGate.Position.z-1; z++)
