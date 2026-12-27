@@ -28,7 +28,7 @@ namespace Gravivore.Tests.PlayMode
             var root = _scene.Root;
             var world = root.WorldPresenter;
             Assert.That(root.VisualEnvironment.GetComponentsInChildren<Collider>(true), Is.Empty);
-            Assert.That(world.EnvironmentBlockerCount, Is.EqualTo(world.Layout != null ? world.Layout.BlockerCount : 2 + root.VisualEnvironment.SliceObstacleCount));
+            Chapter01ProductionSmokeTests.AssertEnvironmentAuthority(root);
             Assert.That(world.GameplayRoot.lossyScale, Is.EqualTo(Vector3.one));
 
             foreach (var regionId in new[]
@@ -52,7 +52,18 @@ namespace Gravivore.Tests.PlayMode
                 Assert.That(blocker.gameObject.layer, Is.EqualTo(LayerMask.NameToLayer("HardBlocker")));
                 Assert.IsNull(blocker.GetComponent<Renderer>(), blocker.name);
                 Assert.IsNull(blocker.GetComponent<MeshFilter>(), blocker.name);
-                var authoredSize=world.Layout!=null?world.Layout.GetBlocker(i).Size:blocker.transform.lossyScale;
+                var authoredSize = blocker.transform.lossyScale;
+                if (world.Layout != null && i < world.Layout.BlockerCount)
+                    authoredSize = world.Layout.GetBlocker(i).Size;
+                else if (world.Layout != null)
+                {
+                    // Chamber boxes may be rotated. Project their three local axes onto world axes.
+                    var box = (BoxCollider)blocker;
+                    var x = box.transform.TransformVector(Vector3.right * box.size.x);
+                    var y = box.transform.TransformVector(Vector3.up * box.size.y);
+                    var z = box.transform.TransformVector(Vector3.forward * box.size.z);
+                    authoredSize = Vector3.Max(x, -x) + Vector3.Max(y, -y) + Vector3.Max(z, -z);
+                }
                 Assert.That(Vector3.Distance(blocker.bounds.size, authoredSize), Is.LessThan(.001f),
                     blocker.name + " world dimensions must match the authored proxy size.");
             }

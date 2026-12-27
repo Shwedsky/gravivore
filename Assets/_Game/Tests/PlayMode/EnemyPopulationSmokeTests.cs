@@ -13,6 +13,59 @@ namespace Gravivore.Tests.PlayMode
     public sealed class EnemyPopulationSmokeTests
     {
         [UnityTest]
+        public IEnumerator OrdinaryEnemyAttack_HardBlockerStopsSignalAndDamageUntilPathClears()
+        {
+            var root = new GameObject("Covered strike test");
+            var player = new GameObject("Target");
+            player.transform.SetParent(root.transform);
+            player.transform.position = new Vector3(220f, 0f, 220f);
+            var wall = new GameObject("Cover", typeof(BoxCollider));
+            wall.transform.SetParent(root.transform);
+            wall.layer = LayerMask.NameToLayer("HardBlocker");
+            wall.transform.position = player.transform.position + new Vector3(0f, 0.6f, 0.55f);
+            var cover = wall.GetComponent<BoxCollider>();
+            cover.size = new Vector3(2f, 1.2f, 0.1f);
+            var target = new RecordingDamageable();
+            var pool = new OrdinaryEnemyPool(root.transform, 1, 9, TestMaterialFactory.Lit);
+            var enemy = pool.Acquire(CreateEnemyConfiguration(), player.transform, target,
+                player.transform.position + Vector3.forward * 1.1f, pool.Return);
+            var signals = 0;
+            enemy.AttackRequested += _ => signals++;
+            try
+            {
+                Physics.SyncTransforms();
+                enemy.Tick(0.1f);
+                Assert.AreEqual(0, signals);
+                Assert.AreEqual(0, target.Hits);
+                Assert.AreEqual(0f, enemy.AttackCooldown);
+
+                cover.isTrigger = true;
+                Physics.SyncTransforms();
+                enemy.Tick(0.1f);
+                Assert.AreEqual(1, signals);
+                Assert.AreEqual(1, target.Hits);
+
+                cover.isTrigger = false;
+                Physics.SyncTransforms();
+                enemy.Tick(0.75f);
+                enemy.Tick(0.25f);
+                Assert.AreEqual(1, signals);
+                Assert.AreEqual(1, target.Hits);
+                cover.enabled = false;
+                Physics.SyncTransforms();
+                enemy.Tick(0.01f);
+                Assert.AreEqual(2, signals);
+                Assert.AreEqual(2, target.Hits);
+            }
+            finally
+            {
+                pool.Return(enemy);
+                Object.Destroy(root);
+            }
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator OrdinaryEnemyAttack_AppliesDamageToPlayerHealth()
         {
             var root = new GameObject("Enemy Attack Smoke Root");
@@ -417,9 +470,11 @@ namespace Gravivore.Tests.PlayMode
         private sealed class RecordingDamageable : IDamageable
         {
             public bool IsAlive => true;
+            public int Hits { get; private set; }
 
             public DamageResult ApplyDamage(in DamageRequest request)
             {
+                Hits++;
                 return new DamageResult(request.RawDamage, false);
             }
         }

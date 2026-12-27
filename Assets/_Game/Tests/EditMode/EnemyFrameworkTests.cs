@@ -8,6 +8,25 @@ namespace Gravivore.Tests.EditMode
 {
     public sealed class EnemyFrameworkTests
     {
+        [TestCase(1.05f, 0.8f, 0.05f)]
+        [TestCase(4f, 0.2f, 0.2f)]
+        [TestCase(0.7f, 2f, 0f)]
+        public void ApproachStopsAtReach(float distance, float budget, float expected)
+        {
+            var behavior = new EnemyBehaviorParameters(5f, 6f, 1f, 1f);
+            Assert.That(behavior.ApproachTravel(distance, budget), Is.EqualTo(expected).Within(0.00001f));
+        }
+
+        [Test]
+        public void WallDoesNotConsumeStrikeOrResetCooldown()
+        {
+            var brain = CreateBrain();
+            Assert.IsFalse(brain.Tick(0f, true, 1f, 5f, false).ShouldAttack);
+            Assert.IsTrue(brain.Tick(0f, true, 1f, 5f, true).ShouldAttack);
+            Assert.IsFalse(brain.Tick(0f, true, 1f, 5f, false).ShouldAttack);
+            Assert.IsFalse(brain.Tick(0f, true, 1f, 5f, true).ShouldAttack);
+        }
+
         [Test]
         public void StateMachine_TransitionsIdleApproachAttack()
         {

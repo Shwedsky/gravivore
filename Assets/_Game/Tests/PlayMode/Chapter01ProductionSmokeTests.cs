@@ -27,6 +27,36 @@ namespace Gravivore.Tests.PlayMode
 {
     public sealed class Chapter01ProductionSmokeTests
     {
+        internal static void AssertEnvironmentAuthority(S01SceneCompositionRoot root)
+        {
+            var world = root.WorldPresenter;
+            var environment = root.VisualEnvironment;
+            var layoutCount = world.Layout != null ? world.Layout.BlockerCount : 2 + environment.SliceObstacleCount;
+            var registered = Enumerable.Range(0, world.EnvironmentBlockerCount).Select(world.GetEnvironmentBlocker).ToArray();
+            Assert.That(registered.Distinct().Count(), Is.EqualTo(registered.Length), "Duplicate collision authority");
+            Assert.That(registered.All(c => c != null), Is.True);
+            if (world.Layout == null)
+            {
+                Assert.AreEqual(layoutCount, registered.Length);
+                return;
+            }
+
+            Assert.AreEqual(1, environment.ArchitecturalCollisionRootCount);
+            var chamber = environment.GetArchitecturalCollisionRoot(0);
+            Assert.AreSame(world.GameplayRoot.Find("Architectural collision"), chamber);
+            var boxes = chamber.GetComponentsInChildren<BoxCollider>(true);
+            Assert.AreEqual(25, boxes.Length);
+            Assert.AreEqual(layoutCount + boxes.Length, registered.Length);
+            CollectionAssert.AreEquivalent(boxes, registered.Skip(layoutCount).ToArray());
+            foreach (var box in boxes)
+            {
+                Assert.IsTrue(box.enabled && box.gameObject.activeInHierarchy && !box.isTrigger, box.name);
+                Assert.AreEqual(LayerMask.NameToLayer("HardBlocker"), box.gameObject.layer, box.name);
+                Assert.IsTrue(box.size.x > 0 && box.size.y > 0 && box.size.z > 0, box.name);
+                Assert.IsNull(box.GetComponent<Renderer>(), box.name);
+            }
+        }
+
         private CanonicalSceneTestScope _scene;
         [UnityTearDown] public IEnumerator Cleanup() {if(_scene!=null)yield return _scene.Cleanup();}
         private IEnumerator Load()
@@ -177,7 +207,7 @@ namespace Gravivore.Tests.PlayMode
                 foreach(var id in new[]{"repair-hub","relay-yard","capacitor-field","cutting-floor","shield-dump","hauler-graveyard","elite-arena","boss-arena"})
                     Assert.IsNotEmpty(env.GetRegion(id).Root.GetComponentsInChildren<Renderer>(),id);
                 var layout=root.WorldPresenter.Layout;Assert.NotNull(layout);
-                Assert.That(root.WorldPresenter.EnvironmentBlockerCount,Is.EqualTo(layout.BlockerCount));
+                AssertEnvironmentAuthority(root);
                 for(var i=0;i<layout.BlockerCount;i++)
                 {
                     var volume=layout.GetBlocker(i);var proxy=root.WorldPresenter.GetEnvironmentBlocker(i);

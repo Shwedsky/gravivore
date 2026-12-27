@@ -64,6 +64,7 @@ namespace Gravivore.Tests.PlayMode
             {
                 var spot=root.EnemyPopulation.GetSpot(i);Assert.That(spot.LiveCount,Is.EqualTo(4));
                 var enemy=spot.GetLiveEnemy(0);Assert.IsFalse(lives.Contains(enemy.LifeId));
+                Assert.That(enemy.WallEnvelopeRadius, Is.EqualTo(Profile(enemy.GetComponent<CharacterVisualBinding>()).VisualRadius).Within(.001f), Names[i] + " pooled wall clearance");
                 Move(root,enemy.transform.position+Vector3.forward*.8f);causality.Tick(0);
                 var before=causality.SourceCount;
                 for(var frame=0;frame<35;frame++){enemy.Tick(.05f);bridge.Tick(.05f);yield return null;}
@@ -86,7 +87,9 @@ namespace Gravivore.Tests.PlayMode
                 var binding=enemy.GetComponent<CharacterVisualBinding>();var original=enemy.transform.position;
                 Move(root,original+Vector3.back*3);yield return null;
                 Capture(root,Names[i]+"_normal");
-                var profile=Profile(binding);var animator=binding.ActiveModel.GetComponentInChildren<Animator>();animator.cullingMode=AnimatorCullingMode.AlwaysAnimate;
+                var profile=Profile(binding);
+                Assert.That(enemy.WallEnvelopeRadius, Is.EqualTo(profile.VisualRadius).Within(.001f), Names[i] + " spawn wall clearance");
+                var animator=binding.ActiveModel.GetComponentInChildren<Animator>();animator.cullingMode=AnimatorCullingMode.AlwaysAnimate;
                 var bridge=root.GetComponent<VisualSliceAnimationBridge>();var priorBridge=bridge.enabled;
                 var priorState=animator.GetCurrentAnimatorStateInfo(0);var priorSpeed=animator.speed;
                 bridge.enabled=false;animator.speed=0;
@@ -136,7 +139,9 @@ namespace Gravivore.Tests.PlayMode
             Directory.CreateDirectory(Output+"/verification");
             File.WriteAllText(Output+"/verification/animated-clearance.json",JsonUtility.ToJson(new ClearanceReport{samples=records.ToArray()},true));
             // Record all diagnostics before failing; a failed envelope gate is never reported as acceptance.
-            Assert.IsFalse(records.Any(r=>r.penetratingVertices>0),"Animated presentation intersects R2 blockers; see clearance evidence.");
+            var failures = records.Where(r => r.penetratingVertices > 0).ToArray();
+            Assert.IsEmpty(failures, "Animated presentation intersects R2 blockers " +
+                string.Join(" | ", failures.Take(12).Select(r => JsonUtility.ToJson(r))));
         }
         [UnityTest,Timeout(240000)] public IEnumerator AllOrdinaryVisualsTraverseRoutesAndEncounterStructuresClearArenaWalls()
         {
@@ -386,7 +391,9 @@ namespace Gravivore.Tests.PlayMode
                 foreach(var canvas in canvases)canvas.enabled=false;
                 camera.targetTexture=render;camera.Render();RenderTexture.active=render;
                 texture.ReadPixels(new Rect(0,0,540,960),0,0);texture.Apply();
-                Directory.CreateDirectory(Output+"/gallery");File.WriteAllBytes(Output+"/gallery/"+name+".png",texture.EncodeToPNG());
+                var png = texture.EncodeToPNG();
+                Directory.CreateDirectory(Output+"/gallery");File.WriteAllBytes(Output+"/gallery/"+name+".png",png);
+                if (name == "Scout_near_wall") Chapter01CompleteConceptSmokeTests.ReviewFrame(name, png);
             }
             finally
             {for(var i=0;i<canvases.Length;i++)canvases[i].enabled=enabled[i];camera.targetTexture=prior;RenderTexture.active=active;render.Release();Object.Destroy(render);Object.Destroy(texture);}

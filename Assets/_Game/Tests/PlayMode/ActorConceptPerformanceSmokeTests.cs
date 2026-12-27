@@ -41,6 +41,8 @@ namespace Gravivore.Tests.PlayMode
                 camera.enabled=false;camera.targetTexture=render;
                 for(var zone=0;zone<positions.Length;zone++)
                 {
+                    var timer = System.Diagnostics.Stopwatch.StartNew();
+                    Debug.Log($"Chapter profile zone={zone} device={SystemInfo.graphicsDeviceName} warmup=45");
                     if(zone==6){root.WorldUnlocks.PrepareEliteEncounterForDevelopment();root.Chapter1Encounters.Tick();}
                     if(zone==7)root.MagnetarGuard.ApplyDamage(new DamageRequest(100000,DamageType.Gravity));
                     Move(root.PlayerObject.transform,positions[zone]);camera.GetComponent<PortraitFollowCamera>().SnapToTarget();
@@ -51,6 +53,8 @@ namespace Gravivore.Tests.PlayMode
                         var start=System.Diagnostics.Stopwatch.GetTimestamp();camera.Render();
                         submitMs+=(System.Diagnostics.Stopwatch.GetTimestamp()-start)*1000.0/System.Diagnostics.Stopwatch.Frequency;
                         yield return null;foreach(var c in counters)c.Sample();
+                        if ((frame + 1) % 60 == 0)
+                            Debug.Log($"Chapter profile zone={zone} samples={frame+1}/240 elapsedWithWarmupMs={timer.ElapsedMilliseconds} submitMs={submitMs:F1}");
                         peakEnemies=Math.Max(peakEnemies,root.EnemyPopulation.LiveEnemyCount);peakEffects=Math.Max(peakEffects,root.Phase6BCombat.Vfx.ActiveCount);
                     }
                     var views=root.GetComponentsInChildren<LODGroup>(true).Where(l=>l.gameObject.activeInHierarchy).Select(l=>

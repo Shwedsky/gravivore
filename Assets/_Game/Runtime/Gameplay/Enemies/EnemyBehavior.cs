@@ -61,6 +61,11 @@ namespace Gravivore.Gameplay.Enemies
 
         public float AttackRange { get; }
 
+        public float ApproachTravel(float distance, float budget)
+        {
+            return Math.Max(0f, Math.Min(budget, distance - AttackRange));
+        }
+
         public float AttackInterval { get; }
 
         public OrdinaryEnemyAggressionParameters Aggression { get; }
@@ -169,7 +174,7 @@ namespace Gravivore.Gameplay.Enemies
             float deltaTime,
             bool hasValidTarget,
             float distanceToTarget,
-            float proactiveAggroRadius)
+            float proactiveAggroRadius, bool attackPathClear = true)
         {
             if (!_isConfigured)
             {
@@ -204,7 +209,7 @@ namespace Gravivore.Gameplay.Enemies
             }
 
             State = OrdinaryEnemyBrainState.Attack;
-            if (_attackCooldown > 0f)
+            if (!attackPathClear || _attackCooldown > 0f)
             {
                 return new EnemyBrainDecision(State, false, false);
             }

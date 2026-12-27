@@ -46,10 +46,12 @@ namespace Gravivore.Editor.VisualIntegration
                     animator.runtimeAnimatorController = controller;
                     animator.applyRootMotion = false;
                     animator.cullingMode = AnimatorCullingMode.CullUpdateTransforms;
-                    var material = AssetDatabase.LoadAssetAtPath<Material>(Root + "/Materials/HostileV2_" +
-                        (actor == "ArcDrone" ? "Blue" : actor == "Scout" || actor == "Cutter" || actor == "Custodian" ? "Red" : "Amber") + ".mat");
+                    var materialName = actor == "Scout" ? "ScoutE" : actor == "ArcDrone" ? "HostileV2_Blue" :
+                        actor == "Cutter" || actor == "Custodian" ? "HostileV2_Red" : "HostileV2_Amber";
+                    var material = AssetDatabase.LoadAssetAtPath<Material>(Root + "/Materials/" + materialName + ".mat");
+                    if (material == null) throw new InvalidOperationException("Missing material for " + actor);
                     // Retain all authored PBR maps; modest local energy gain against R2 pools.
-                    material.SetColor("_BaseColor",Color.white*1.08f);
+                    material.SetColor("_BaseColor", actor == "Scout" ? Color.white : Color.white*1.08f);
                     material.globalIlluminationFlags=MaterialGlobalIlluminationFlags.BakedEmissive;
                     material.EnableKeyword("_EMISSION");
                     material.SetColor("_EmissionColor",Color.white*(actor=="ArcDrone"?3.2f:
@@ -60,6 +62,18 @@ namespace Gravivore.Editor.VisualIntegration
                     var lod = model.GetComponent<LODGroup>() ?? model.AddComponent<LODGroup>();
                     lod.SetLODs(new[] { new LOD(.14f, new Renderer[] { skins[0] }), new LOD(.075f, new Renderer[] { skins[1] }), new LOD(.025f, new Renderer[] { skins[2] }) });
                     lod.RecalculateBounds();
+                    // Include blade travel and fall in culling bounds without changing gameplay radius.
+                    if (actor == "Scout")
+                    {
+                        foreach (var skin in skins)
+                            skin.localBounds = new Bounds(new Vector3(0f, .6f, -.22f), new Vector3(1.6f, 1.3f, 1.8f));
+                        lod.localReferencePoint = new Vector3(0f, .576f, -.12f);
+                        lod.size = 1.3461251f;
+                        var levels = lod.GetLODs();
+                        levels[0].screenRelativeTransitionHeight = .24f;
+                        levels[1].screenRelativeTransitionHeight = .105f;
+                        lod.SetLODs(levels);
+                    }
                     Transform Node(string name) => model.GetComponentsInChildren<Transform>(true).SingleOrDefault(t => t.name == name);
                     void Alias(string name, string target)
                     {
@@ -89,10 +103,20 @@ namespace Gravivore.Editor.VisualIntegration
                         Block = actor == "Warden" ? "Block" : "Hit",
                         Windup = actor == "Magnetar" ? "Charge" : actor == "Custodian" ? "Telegraph" : "Attack",
                         Release = actor == "Magnetar" ? "Vent" : "Attack",
-                        VisualRadius = new[] { .76f, 1.46f, 1.17f, .85f, 1.30f, 2.11f, 2.98f }[i],
+                        VisualRadius = new[] { 1.06f, 1.46f, 1.27f, .85f, 1.30f, 2.11f, 2.98f }[i],
                         MaximumWallOffset = new[] { .43f, 1.08f, .71f, .51f, .8f, 1.48f, 2f }[i]
                         ,TurnDegreesPerSecond = new[] { 540f, 360f, 240f, 420f, 150f, 180f, 180f }[i]
                     };
+                    // Match the live Scout profile even before the concept-world pass runs.
+                    if (actor == "Scout")
+                    {
+                        profiles[i].AttackStartNormalizedTime = .28f;
+                        profiles[i].PairedAttackSources = true;
+                        profiles[i].ElectricalTravel = false;
+                        profiles[i].MaximumWallOffset = .08f;
+                        profiles[i].AttackColor = new Color(1f, .18f, .08f, .8f);
+                    }
+
                 }
                 finally { Object.DestroyImmediate(wrapper); }
             }

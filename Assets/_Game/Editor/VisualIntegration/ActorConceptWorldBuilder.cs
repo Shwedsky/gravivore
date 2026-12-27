@@ -25,6 +25,14 @@ namespace Gravivore.Editor.VisualIntegration
                 material.SetVector("_ActorSky",new Vector4(.22f,.26f,.32f,1));material.SetVector("_ActorGround",new Vector4(.055f,.065f,.085f,1));
                 material.SetFloat("_ActorFill",1.1f);
                 material.SetColor("_EmissionColor",Color.white*(path.Contains("Blue")?1.8f:path.Contains("Amber")?1.6f:1.45f));
+                // Only the player needs cool fill on the graphite induction deck.
+                if (Path.GetFileName(path).StartsWith("G0_V3_Tier", StringComparison.Ordinal))
+                {
+                    material.SetVector("_ActorSky", new Vector4(.36f, .72f, 1f, 1f));
+                    material.SetVector("_ActorGround", new Vector4(.10f, .21f, .32f, 1f));
+                    material.SetFloat("_ActorFill", 1.85f);
+                    material.SetColor("_EmissionColor", new Color(2.4f, 2.4f, 2.4f, 1f));
+                }
                 material.EnableKeyword("_EMISSION");EditorUtility.SetDirty(material);
             }
             AssetDatabase.SaveAssets();Directory.CreateDirectory(Evidence+"/verification");
