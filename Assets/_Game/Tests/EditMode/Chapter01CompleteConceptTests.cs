@@ -25,6 +25,30 @@ namespace Gravivore.Tests.EditMode
                 }
             }
         }
+        [Test] public void BreakwaterImportedMeshesAndMaterialSlotsResolveInUnity()
+        {
+            var files = Chapter01CompleteConceptBuilder.Models.Select(n => Chapter01CompleteConceptBuilder.Prefab(n))
+                .Concat(new[] { CapacitorFieldProofBuilder.Prefab, ConnectedConceptSectorsBuilder.Prefab("CuttingFloor"),
+                    ConnectedConceptSectorsBuilder.Prefab("IndustrialTransfer") }).Distinct().ToArray();
+            Assert.AreEqual(10, files.Length);
+            foreach (var file in files)
+            {
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(file);
+                Assert.NotNull(prefab, file);
+                var filters = prefab.GetComponentsInChildren<MeshFilter>(true);
+                Assert.IsNotEmpty(filters, file);
+                foreach (var filter in filters)
+                {
+                    var mesh = filter.sharedMesh;
+                    Assert.NotNull(mesh, file + " " + filter.name);
+                    Assert.Greater(mesh.vertexCount, 0, filter.name);
+                    var materials = filter.GetComponent<MeshRenderer>().sharedMaterials;
+                    Assert.AreEqual(mesh.subMeshCount, materials.Length, filter.name);
+                    Assert.IsTrue(materials.All(m => m != null && m.GetTexture("_BaseMap") != null), filter.name);
+                }
+            }
+        }
+
         [Test] public void EveryChapterRouteSegmentAndStrongObjectiveHasPhysicalClearance()
         {
             var layout=AssetDatabase.LoadAssetAtPath<ChapterWorldLayoutDefinition>(Chapter01BlueprintWorldBuilder.Root+"/Chapter01WorldLayout.asset");
