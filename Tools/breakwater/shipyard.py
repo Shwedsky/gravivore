@@ -162,6 +162,8 @@ for j in range(-39, 90):
             mat = red
         if sector == "CapacitorField" and (x < -18 or y > 13):
             mat = aqua
+        if sector == "CapacitorField" and x < -10 and y < 7:
+            mat = "CF_Deck"
         if sector == "ShieldDump" and y > 35:
             mat = slate
         if sector == "RelayYard" and abs(x) > 4:
@@ -179,6 +181,7 @@ for j in range(-39, 90):
             for a in [-1, 1]:
                 box(x + a * (w / 2 - 0.24), y - d / 2 + 0.22, 0.001, 0.19, 0.07, 0.012, ink, 0)
 assert not todo
+deck_count = {k: len(v) for k, v in parts.items()}
 # Sector-specific service markings and inlaid rail tracks.
 for sector, (x, y) in centres.items():
     if sector in [network, transfer]:
@@ -518,11 +521,11 @@ for b in layout["blockers"]:
         box(x, y, 1.48, 4.25, 3, 0.6, red)
         box(x, y, 0.4, 4.25, 3, 0.35, steel)
     elif "rear-distributor" in name:
-        box(x, y, 0.41, w * 0.93, d * 0.93, h * 0.81, paint, 0.4)
+        box(x, y, 0.41, w * 0.93, d * 0.93, h * 0.81, "CF_Shell", 0.4)
         for q in [-1, 1]:
             vane(x + q * w * 0.23, y - d * 0.47, h * 0.48, w * 0.204, light)
         for i in range(6):
-            box(x - w * 0.36 + i * w * 0.144, y, h * 0.81 + 0.43, 0.34, d * 0.78, 0.31, steel)
+            box(x - w * 0.36 + i * w * 0.144, y, h * 0.81 + 0.43, 0.34, d * 0.78, 0.31, fire if i in (0, 5) else steel)
     elif "loading-gantry" in name:
         gantry(x, y, w, d, h, brass)
     elif "ruptured-hull" in name or "cargo" in name or "reject-bin" in name:
@@ -592,20 +595,41 @@ def guid(f):
 
 mats = {
     p.stem: guid(p)
-    for p in root.glob("*/Materials/*.mat")
+    for meta in root.glob("*/Materials/*.mat.meta")
+    for p in [meta.with_suffix("")]
     if p.name.startswith(("BW_", "CF_", "CS_", "R1_"))
 }
 
 
+def bounded(items):
+    # Split only oversized material batches, preserving each part and all UVs.
+    for axis in (1, 0):
+        limits = [(min(p[axis] for p in v), max(p[axis] for p in v)) for _, v, _ in items]
+        lo, hi = min(a for a, b in limits), max(b for a, b in limits)
+        if hi - lo > 78:
+            left, right = [], []
+            for part, (a, b) in zip(items, limits):
+                (left if a + b < lo + hi else right).append(part)
+            assert left and right, (name, lo, hi)
+            return bounded(left) + bounded(right)
+    return [items]
+
+
 def batches(items, count):
+    assert 0 < count <= len(items), (name, count, len(items))
     groups = defaultdict(list)
     for item in items:
         groups[item[0]].append(item)
-    work = list(groups.values())
+    work = [batch for group in groups.values() for batch in bounded(group)]
     while len(work) > count:
         work.sort(key=len)
-        small = work.pop(0)
-        work[0].extend(small)
+        for i, small in enumerate(work):
+            match = next((other for other in work[i+1:] if len(bounded(small + other)) == 1), None)
+            if match:
+                match.extend(work.pop(i))
+                break
+        else:
+            raise ValueError((name, len(work), count))
     while len(work) < count:
         items = max(work, key=lambda g: sum(len(v) for m, v, f in g) if len(g) > 1 else 0)
         work.remove(items)
@@ -626,14 +650,22 @@ for name, ids in slots.items():
     s = prefab.read_text()
     bind = {}
     ox, oy = centres[name]
-    bins = batches(parts[name], len(ids))
+    # Only load-bearing slabs and flush deck details may use floor renderer IDs.
+    floors = sum("_floor_" in obj for obj, _ in ids)
+    cut = deck_count[name] if floors else 0
+    decks = iter(batches(parts[name][:cut], floors)) if floors else iter(())
+    plant = iter(batches(parts[name][cut:], len(ids) - floors))
+    bins = [next(decks if "_floor_" in obj else plant) for obj, _ in ids]
     totals = [0, 0, 0]
+    order = {}
     for i, (objname, meshname) in enumerate(ids):
         values = []
         faces = []
         index = []
         materials = []
-        for mat, v, f in bins[i]:
+        for mat, _, _ in bins[i]:
+            order.setdefault(mat, len(order))
+        for mat, v, f in sorted(bins[i], key=lambda part: order[part[0]]):
             if mat not in materials:
                 materials.append(mat)
             base = len(values)
