@@ -24,8 +24,16 @@ namespace Gravivore.Tests.PlayMode
         private const string Output="docs/history/implementation-passes/actors-combat-concept-world";
         private CanonicalSceneTestScope _scene;
         [UnityTearDown] public IEnumerator Cleanup(){if(_scene!=null)yield return _scene.Cleanup();}
-        [UnityTest,Timeout(180000)] public IEnumerator ActualCameraSubmissionLodsMemoryAndFragmentCoverageAcrossCompleteChapter()
+        [UnityTest,Timeout(480000)] public IEnumerator ActualCameraSubmissionLodsMemoryAndFragmentCoverageAcrossCompleteChapter()
         {
+            // UBA build 2 spent 166.698 s on four of eight zones on this software renderer.
+            // Preserve the original deadline elsewhere and retain every sampling window.
+            var wall = System.Diagnostics.Stopwatch.StartNew();
+            var deadlineMs = SystemInfo.graphicsDeviceName == "Microsoft Basic Render Driver" ? 480000 : 180000;
+            void CheckDeadline()
+            {
+                if (wall.ElapsedMilliseconds > deadlineMs) Assert.Fail($"Chapter profile exceeded {deadlineMs} ms on {SystemInfo.graphicsDeviceName}");
+            }
             _scene=new CanonicalSceneTestScope();yield return _scene.Load();var root=_scene.Root;
             root.PlayerHealth.SetDevelopmentGodMode(true);root.PlayerObject.GetComponent<PlayerLocomotion>().enabled=false;
             var camera=UnityEngine.Camera.main;var enabled=camera.enabled;var target=camera.targetTexture;
@@ -46,13 +54,13 @@ namespace Gravivore.Tests.PlayMode
                     if(zone==6){root.WorldUnlocks.PrepareEliteEncounterForDevelopment();root.Chapter1Encounters.Tick();}
                     if(zone==7)root.MagnetarGuard.ApplyDamage(new DamageRequest(100000,DamageType.Gravity));
                     Move(root.PlayerObject.transform,positions[zone]);camera.GetComponent<PortraitFollowCamera>().SnapToTarget();
-                    for(var frame=0;frame<45;frame++){camera.Render();yield return null;}
+                    for(var frame=0;frame<45;frame++){camera.Render();yield return null;CheckDeadline();}
                     foreach(var c in counters)c.Reset();var peakEnemies=0;var peakEffects=0;double submitMs=0;
                     for(var frame=0;frame<240;frame++)
                     {
                         var start=System.Diagnostics.Stopwatch.GetTimestamp();camera.Render();
                         submitMs+=(System.Diagnostics.Stopwatch.GetTimestamp()-start)*1000.0/System.Diagnostics.Stopwatch.Frequency;
-                        yield return null;foreach(var c in counters)c.Sample();
+                        yield return null;CheckDeadline();foreach(var c in counters)c.Sample();
                         if ((frame + 1) % 60 == 0)
                             Debug.Log($"Chapter profile zone={zone} samples={frame+1}/240 elapsedWithWarmupMs={timer.ElapsedMilliseconds} submitMs={submitMs:F1}");
                         peakEnemies=Math.Max(peakEnemies,root.EnemyPopulation.LiveEnemyCount);peakEffects=Math.Max(peakEffects,root.Phase6BCombat.Vfx.ActiveCount);
@@ -75,6 +83,7 @@ namespace Gravivore.Tests.PlayMode
                 }
             }
             finally{foreach(var c in counters)c.Dispose();camera.targetTexture=target;camera.enabled=enabled;render.Release();Object.Destroy(render);}
+            CheckDeadline();
         }
         private static void Move(Transform actor,Vector3 position){var body=actor.GetComponent<CharacterController>();body.enabled=false;actor.position=position;body.enabled=true;Physics.SyncTransforms();}
         public static void CaptureCoverage(UnityEngine.Camera camera,Transform root,string label)

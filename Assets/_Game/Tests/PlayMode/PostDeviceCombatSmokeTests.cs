@@ -135,6 +135,33 @@ namespace Gravivore.Tests.PlayMode
                 Assert.That(body.transform.position.z, Is.EqualTo(target.z).Within(.08f), "East service portal " + target);
             }
         }
+        [UnityTest] public IEnumerator BreakwaterBothTidalCrossingsCarryThePlayerAndContainTheEdges()
+        {
+            yield return Load();
+            var root = _scene.Root;
+            foreach (var enemy in root.GetComponentsInChildren<OrdinaryEnemyController>(true))
+                enemy.GetComponent<CharacterController>().enabled = false;
+            var body = root.PlayerObject.GetComponent<CharacterController>();
+            foreach (var lane in new[] { -13.5f, 15f })
+            {
+                body.enabled = false;
+                body.transform.position = new Vector3(lane,.08f,10);
+                body.enabled = true;
+                Physics.SyncTransforms();
+                for (var step = 0; step < 88; step++)
+                {
+                    body.Move(Vector3.forward * .25f);
+                    Assert.IsTrue(root.WorldPresenter.Layout.IsClear(body.transform.position,1.2f), "G-0 envelope " + body.transform.position);
+                }
+                Assert.That(body.transform.position.z, Is.EqualTo(32).Within(.1f));
+                for (var step = 0; step < 44; step++) body.Move(Vector3.back * .25f);
+                for (var step = 0; step < 16; step++) body.Move(Vector3.right * .25f);
+                var edge = lane < 0 ? -11f : 18f;
+                Assert.That(body.transform.position.x, Is.InRange(edge - 1f, edge - .25f), "Waterfront guard");
+                Assert.IsFalse(root.WorldPresenter.Layout.HasGround(new Vector3(edge+1,0,21)));
+            }
+        }
+
         private sealed class TestInput : IMovementInput { public Vector2 Movement { get; set; } }
         [UnityTest] public IEnumerator HealthAndRewardPreviewReadAuthority_DamageUsesResolvedResult_DeathRewardsExactlyOnce()
         {

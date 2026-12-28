@@ -102,7 +102,13 @@ namespace Gravivore.Editor.VisualIntegration
                         if(AssetDatabase.GetAssetPath(slots[i]).StartsWith(Root,StringComparison.Ordinal))continue;
                         var path=Root+"/Materials/EC_Runtime_"+slots[i].name+".mat";
                         var copy=AssetDatabase.LoadAssetAtPath<Material>(path);
-                        if(copy==null){copy=new Material(slots[i]);AssetDatabase.CreateAsset(copy,path);}
+                        if(copy==null) {
+                            copy=new Material(slots[i]);
+                            // Drop the URP alias before switching shaders. The chamber samples
+                            // _BaseMap only, but Unity still indexes orphaned texture references.
+                            if(copy.HasProperty("_MainTex"))copy.SetTexture("_MainTex",null);
+                            AssetDatabase.CreateAsset(copy,path);
+                        }
                         ConfigureMaterial(copy,shader,slots[i].name.Contains("Trim")?"Machined":"Deck");slots[i]=copy;
                     }
                     renderer.sharedMaterials=slots;

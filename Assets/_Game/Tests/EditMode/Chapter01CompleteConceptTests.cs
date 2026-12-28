@@ -10,6 +10,44 @@ namespace Gravivore.Tests.EditMode
 {
     public sealed class Chapter01CompleteConceptTests
     {
+        [Test] public void BreakwaterPackingTracksBoundSurfacesAndRejectsOrphanedTextures()
+        {
+            var required = Chapter01BlueprintWorldBuildAudit.RequiredResourcePaths();
+            var deps = AssetDatabase.GetDependencies(Chapter01BlueprintWorldBuilder.ScenePath, true);
+            var installations = Chapter01CompleteConceptBuilder.Models.Select(Chapter01CompleteConceptBuilder.Prefab)
+                .Concat(new[] { CapacitorFieldProofBuilder.Prefab, ConnectedConceptSectorsBuilder.Prefab("CuttingFloor"),
+                    ConnectedConceptSectorsBuilder.Prefab("IndustrialTransfer"),
+                    Chapter01BlueprintWorldBuilder.Root + "/Prefabs/R1_GateBarrier.prefab" }).ToArray();
+            CollectionAssert.IsSubsetOf(installations, deps);
+            var materials = installations.SelectMany(path => AssetDatabase.LoadAssetAtPath<GameObject>(path)
+                .GetComponentsInChildren<MeshRenderer>(true)).SelectMany(r => r.sharedMaterials).Distinct().ToArray();
+            CollectionAssert.AreEquivalent(new[] {
+                "BW_Basalt", "BW_Brine", "BW_Clay", "BW_Glacier", "BW_Ink", "BW_Ivory", "BW_Saffron", "BW_Silver",
+                "CF_Cold", "CF_Deck", "CF_Graphite", "CF_Hot", "CF_Shell", "CF_Steel",
+                "CS_FabricationDeck", "CS_HeatSteel", "CS_PressPaint", "R1_Industrial", "R1_Trim1"
+            }, materials.Select(m => m.name));
+            var surfaces = new System.Collections.Generic.HashSet<string>(StringComparer.Ordinal);
+            foreach (var material in materials)
+            {
+                surfaces.Add(AssetDatabase.GetAssetPath(material));
+                foreach (var slot in new[] { "_BaseMap", "_BumpMap", "_MetallicGlossMap", "_OcclusionMap" })
+                    Assert.IsNotNull(material.GetTexture(slot), material.name + " " + slot);
+                foreach (var slot in material.GetTexturePropertyNames())
+                {
+                    var texture = material.GetTexture(slot);
+                    if (texture != null && AssetDatabase.Contains(texture))
+                        surfaces.Add(AssetDatabase.GetAssetPath(texture));
+                }
+            }
+            CollectionAssert.AreEquivalent(surfaces, required.Where(p => p.EndsWith(".mat", StringComparison.Ordinal)
+                || AssetDatabase.LoadAssetAtPath<Texture2D>(p) != null));
+            Assert.Contains(CapacitorFieldProofBuilder.Profile, required);
+            Assert.Contains(ConnectedConceptSectorsBuilder.Root + "/Textures/CS_IndustrialReflection.asset", required);
+            foreach (var suffix in new[] { "BreakwaterEnamel.png", "Rift_BaseColor.jpg", "Rift_Normal.jpg", "Rift_Occlusion.jpg" })
+                Assert.Contains(Chapter01CompleteConceptBuilder.Root + "/Textures/" + suffix, required);
+            Assert.IsFalse(deps.Contains(Chapter01BlueprintWorldBuilder.Root + "/Textures/R1_Trim2_BaseColor.png"));
+        }
+
         [Test] public void CompleteInstallationsUseMetresOpaquePbrAndSeparateGameplayAuthority()
         {
             Assert.DoesNotThrow(Chapter01CompleteConceptBuilder.ValidateOrThrow);
@@ -25,6 +63,30 @@ namespace Gravivore.Tests.EditMode
                 }
             }
         }
+        [Test] public void BreakwaterImportedMeshesAndMaterialSlotsResolveInUnity()
+        {
+            var files = Chapter01CompleteConceptBuilder.Models.Select(n => Chapter01CompleteConceptBuilder.Prefab(n))
+                .Concat(new[] { CapacitorFieldProofBuilder.Prefab, ConnectedConceptSectorsBuilder.Prefab("CuttingFloor"),
+                    ConnectedConceptSectorsBuilder.Prefab("IndustrialTransfer") }).Distinct().ToArray();
+            Assert.AreEqual(10, files.Length);
+            foreach (var file in files)
+            {
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(file);
+                Assert.NotNull(prefab, file);
+                var filters = prefab.GetComponentsInChildren<MeshFilter>(true);
+                Assert.IsNotEmpty(filters, file);
+                foreach (var filter in filters)
+                {
+                    var mesh = filter.sharedMesh;
+                    Assert.NotNull(mesh, file + " " + filter.name);
+                    Assert.Greater(mesh.vertexCount, 0, filter.name);
+                    var materials = filter.GetComponent<MeshRenderer>().sharedMaterials;
+                    Assert.AreEqual(mesh.subMeshCount, materials.Length, filter.name);
+                    Assert.IsTrue(materials.All(m => m != null && m.GetTexture("_BaseMap") != null), filter.name);
+                }
+            }
+        }
+
         [Test] public void EveryChapterRouteSegmentAndStrongObjectiveHasPhysicalClearance()
         {
             var layout=AssetDatabase.LoadAssetAtPath<ChapterWorldLayoutDefinition>(Chapter01BlueprintWorldBuilder.Root+"/Chapter01WorldLayout.asset");

@@ -66,25 +66,26 @@ namespace Gravivore.Tests.PlayMode
                 var name=(i/3+1).ToString("D2")+"_"+Ids[i/3]+"_"+new[]{"entry","centre","machine"}[i%3];
                 var frame = Capture(name,true);
                 Capture(name,false);records.Add(MeasureVisibility(name));
-                if (i == 0 || i == 16 || i == 19 || i == 22) ReviewFrame(name, frame);
+                if (i == 0 || i == 18 || i == 21) ReviewFrame(name, frame);
+                if (CaptureReview && (i == 8 || i == 11 || i == 20))
+                {
+                    // Shoot the crossings before unlocking the next encounter and its HUD.
+                    var point = i == 8 ? new Vector3(-13.5f,0,19.5f) :
+                        i == 11 ? new Vector3(15,0,6.5f) : new Vector3(12,0,58);
+                    var id = i == 8 ? "west-sluice" : i == 11 ? "kiln-approach" : "chamber-route";
+                    Assert.IsTrue(root.WorldPresenter.Layout.IsClear(point,1.2f), id);
+                    Move(point);
+                    yield return new WaitForSeconds(1);
+                    UnityEngine.Camera.main.GetComponent<PortraitFollowCamera>().SnapToTarget();
+                    ReviewFrame(id, Capture(id,true));
+                }
             }
             foreach(var z in new[]{-19.5f,3f,21f,32f,43f,65})
             {Move(new Vector3(0,0,z));yield return null;Capture("link_"+z.ToString(System.Globalization.CultureInfo.InvariantCulture),true);Capture("link_"+z.ToString(System.Globalization.CultureInfo.InvariantCulture),false);}
             root.MapIntegration.MapPresenter.OpenExpanded();Capture("chapter_minimap",true);root.MapIntegration.MapPresenter.CloseExpanded();
             Directory.CreateDirectory(Output+"/verification");File.WriteAllText(Output+"/verification/player-silhouette.json",JsonUtility.ToJson(new VisibilityReport{samples=records.ToArray()},true));
             foreach(var sample in records)Assert.That(sample.fraction,Is.GreaterThanOrEqualTo(.72f),sample.position+" architecture hides the player silhouette");
-            if (CaptureReview)
-            {
-                // Same portrait follow camera and HUD as the sector samples, on the service route.
-                foreach (var point in new[] { new Vector3(12,0,58), new Vector3(17,0,54) })
-                {
-                    Move(point);
-                    yield return new WaitForSeconds(1);
-                    UnityEngine.Camera.main.GetComponent<PortraitFollowCamera>().SnapToTarget();
-                    var id = point.z == 58 ? "chamber-route" : "strong-elite-east";
-                    ReviewFrame(id, Capture(id,true));
-                }
-            }
+
         }
         private Visibility MeasureVisibility(string position)
         {

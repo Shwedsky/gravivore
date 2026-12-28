@@ -13,247 +13,133 @@ MonoBehaviour:
   m_Name: Chapter01WorldLayout
   m_EditorClassIdentifier: Gravivore.Gameplay::Gravivore.Gameplay.World.ChapterWorldLayoutDefinition
   _surfaces:
-  - _id: repair-service-plinth
-    _center: {x: 0, y: -0.16, z: -30}
-    _size: {x: 22, y: 0.32, z: 20}
-  - _id: relay-assembly-deck
-    _center: {x: 0, y: -0.16, z: -10}
-    _size: {x: 24, y: 0.32, z: 18}
-  - _id: north-service-spine
-    _center: {x: 0, y: -0.16, z: 15}
-    _size: {x: 8, y: 0.32, z: 94}
-  - _id: capacitor-deck
-    _center: {x: -15, y: -0.16, z: 10}
-    _size: {x: 20, y: 0.32, z: 20}
-  - _id: cutting-deck
-    _center: {x: 15, y: -0.16, z: 10}
-    _size: {x: 20, y: 0.32, z: 20}
-  - _id: energy-fabrication-crossing
-    _center: {x: 0, y: -0.16, z: 10}
-    _size: {x: 50, y: 0.32, z: 8}
-  - _id: shield-deck
-    _center: {x: -15, y: -0.16, z: 32}
-    _size: {x: 20, y: 0.32, z: 20}
-  - _id: hauler-deck
-    _center: {x: 15, y: -0.16, z: 32}
-    _size: {x: 20, y: 0.32, z: 20}
-  - _id: armor-logistics-crossing
-    _center: {x: 0, y: -0.16, z: 32}
-    _size: {x: 50, y: 0.32, z: 8}
-  - _id: magnetar-induction-deck
-    _center: {x: 0, y: -0.16, z: 54}
-    _size: {x: 50, y: 0.32, z: 20}
-  - _id: containment-entry-bridge
-    _center: {x: 0, y: -0.16, z: 65}
-    _size: {x: 8, y: 0.32, z: 10}
-  - _id: custodian-containment-deck
-    _center: {x: 0, y: -0.16, z: 76}
-    _size: {x: 50, y: 0.32, z: 26}
+  - _id: drydock
+    _center: {x: 0.0, y: -0.2, z: -31.5}
+    _size: {x: 20, y: 0.4, z: 15}
+  - _id: launch-neck
+    _center: {x: 0.0, y: -0.2, z: -21.0}
+    _size: {x: 10, y: 0.4, z: 10}
+  - _id: beacon-apron
+    _center: {x: -1.5, y: -0.2, z: -11.5}
+    _size: {x: 19, y: 0.4, z: 13}
+  - _id: east-berth
+    _center: {x: 8.0, y: -0.2, z: -8.5}
+    _size: {x: 8, y: 0.4, z: 11}
+  - _id: beacon-north
+    _center: {x: 0.0, y: -0.2, z: -4.5}
+    _size: {x: 14, y: 0.4, z: 5}
+  - _id: central-viaduct
+    _center: {x: 0.0, y: -0.2, z: 20.5}
+    _size: {x: 8, y: 0.4, z: 51}
+  - _id: west-turbines
+    _center: {x: -15.5, y: -0.2, z: 10.0}
+    _size: {x: 17, y: 0.4, z: 18}
+  - _id: west-jetty
+    _center: {x: -23.0, y: -0.2, z: 9.0}
+    _size: {x: 6, y: 0.4, z: 8}
+  - _id: kilns
+    _center: {x: 15.5, y: -0.2, z: 10.5}
+    _size: {x: 19, y: 0.4, z: 17}
+  - _id: kiln-intake
+    _center: {x: 16.0, y: -0.2, z: 2.5}
+    _size: {x: 10, y: 0.4, z: 7}
+  - _id: transfer
+    _center: {x: 0.5, y: -0.2, z: 10.0}
+    _size: {x: 27, y: 0.4, z: 8}
+  - _id: west-sluice
+    _center: {x: -13.5, y: -0.2, z: 22.0}
+    _size: {x: 5, y: 0.4, z: 16}
+  - _id: east-sluice
+    _center: {x: 15.5, y: -0.2, z: 21.5}
+    _size: {x: 5, y: 0.4, z: 15}
+  - _id: west-press
+    _center: {x: -15.0, y: -0.2, z: 33.0}
+    _size: {x: 20, y: 0.4, z: 18}
+  - _id: west-feeder
+    _center: {x: -15.0, y: -0.2, z: 27.0}
+    _size: {x: 10, y: 0.4, z: 6}
+  - _id: east-salvage
+    _center: {x: 15.5, y: -0.2, z: 31.0}
+    _size: {x: 19, y: 0.4, z: 16}
+  - _id: east-crane
+    _center: {x: 17.5, y: -0.2, z: 38.0}
+    _size: {x: 13, y: 0.4, z: 8}
+  - _id: north-catwalk
+    _center: {x: 1.0, y: -0.2, z: 32.0}
+    _size: {x: 26, y: 0.4, z: 6}
+  - _id: induction-yard
+    _center: {x: 0.0, y: -0.2, z: 54.0}
+    _size: {x: 42, y: 0.4, z: 18}
+  - _id: reactor-wharf
+    _center: {x: -21.5, y: -0.2, z: 54.5}
+    _size: {x: 7, y: 0.4, z: 13}
+  - _id: power-wharf
+    _center: {x: 22.0, y: -0.2, z: 53.0}
+    _size: {x: 6, y: 0.4, z: 14}
+  - _id: lock
+    _center: {x: 0.0, y: -0.2, z: 65.0}
+    _size: {x: 8, y: 0.4, z: 8}
+  - _id: citadel
+    _center: {x: 0.0, y: -0.2, z: 76.5}
+    _size: {x: 42, y: 0.4, z: 21}
+  - _id: core
+    _center: {x: 0.0, y: -0.2, z: 85.5}
+    _size: {x: 18, y: 0.4, z: 7}
+  - _id: port-towers
+    _center: {x: -21.0, y: -0.2, z: 78.0}
+    _size: {x: 8, y: 0.4, z: 16}
+  - _id: starboard-towers
+    _center: {x: 21.0, y: -0.2, z: 78.0}
+    _size: {x: 8, y: 0.4, z: 16}
   _blockers:
   - _id: hub-west-maintenance-wall
-    _center: {x: -7.5, y: 2.4, z: -30}
-    _size: {x: 3.9, y: 4.8, z: 15}
+    _center: {x: -7, y: 1.9, z: -31}
+    _size: {x: 4, y: 3.8, z: 12}
   - _id: hub-east-maintenance-wall
-    _center: {x: 7.5, y: 2.4, z: -30}
-    _size: {x: 3.9, y: 4.8, z: 15}
+    _center: {x: 7.6, y: 2.05, z: -29.5}
+    _size: {x: 3.6, y: 4.1, z: 10}
   - _id: relay-west-deployment-line
-    _center: {x: -7.1, y: 1.6, z: -11}
-    _size: {x: 3.1, y: 3.2, z: 12}
+    _center: {x: -7.7, y: 2.1, z: -12}
+    _size: {x: 4, y: 4.2, z: 9}
   - _id: relay-east-command-bay
-    _center: {x: 8, y: 2.4, z: -8.5}
-    _size: {x: 3.5, y: 4.8, z: 8}
+    _center: {x: 8, y: 2.3, z: -9}
+    _size: {x: 4.6, y: 4.6, z: 7}
   - _id: capacitor-west-banks
-    _center: {x: -21, y: 2, z: 8}
-    _size: {x: 3, y: 4, z: 13.6}
+    _center: {x: -22, y: 2.25, z: 7.5}
+    _size: {x: 3.4, y: 4.5, z: 10}
   - _id: capacitor-rear-distributor
-    _center: {x: -15, y: 3.8, z: 17.2}
-    _size: {x: 19.2, y: 7.6, z: 6}
+    _center: {x: -19.6, y: 2.5, z: 16.8}
+    _size: {x: 7.2, y: 5, z: 3.6}
   - _id: cutting-east-press-housing
-    _center: {x: 22.3, y: 2.4, z: 9.5}
-    _size: {x: 3.8, y: 4.8, z: 14.2}
+    _center: {x: 22, y: 2.55, z: 9}
+    _size: {x: 4.4, y: 5.1, z: 12}
   - _id: cutting-rear-furnace-line
-    _center: {x: 15, y: 3.4, z: 17.1}
-    _size: {x: 12.6, y: 6.8, z: 6.2}
+    _center: {x: 9.3, y: 2.7, z: 16.6}
+    _size: {x: 6, y: 5.4, z: 4}
   - _id: shield-west-armor-cells
-    _center: {x: -22.3, y: 2.1, z: 32.4}
-    _size: {x: 3.5, y: 4.2, z: 15.3}
+    _center: {x: -22, y: 2.0, z: 32}
+    _size: {x: 4, y: 4, z: 12}
   - _id: shield-rear-shield-press
-    _center: {x: -15, y: 2.9, z: 39}
-    _size: {x: 11.5, y: 5.8, z: 5.3}
+    _center: {x: -16, y: 2.75, z: 39.5}
+    _size: {x: 8.4, y: 5.5, z: 4.4}
   - _id: hauler-east-loading-gantry
-    _center: {x: 22.4, y: 3.2, z: 33.1}
-    _size: {x: 4, y: 6.4, z: 14.5}
+    _center: {x: 22, y: 2.5, z: 32}
+    _size: {x: 4, y: 5, z: 12}
   - _id: hauler-rear-cargo-bank
     _center: {x: 16, y: 1.5, z: 39.1}
     _size: {x: 6.5, y: 3, z: 4}
   - _id: magnetar-reactor-footprint
-    _center: {x: -5, y: 4, z: 59.9}
-    _size: {x: 8.9, y: 8, z: 8.9}
+    _center: {x: -6.1, y: 3.0, z: 59.5}
+    _size: {x: 7.8, y: 6, z: 6.8}
   - _id: magnetar-west-outer-support
-    _center: {x: -22, y: 3, z: 54}
-    _size: {x: 3.8, y: 6, z: 18}
+    _center: {x: -22.5, y: 2.5, z: 54}
+    _size: {x: 3.4, y: 5, z: 10}
   - _id: magnetar-east-outer-support
-    _center: {x: 22, y: 3, z: 54}
-    _size: {x: 3.8, y: 6, z: 18}
+    _center: {x: 22.5, y: 2.5, z: 53}
+    _size: {x: 3.4, y: 5, z: 11}
   - _id: custodian-reactor-footprint
-    _center: {x: 0, y: 5, z: 84.6}
-    _size: {x: 10.1, y: 10, z: 8.8}
-  - _id: platform-edge/x/-25/0/20
-    _center: {x: -25.12, y: 1.2, z: 10}
-    _size: {x: 0.24, y: 2.4, z: 20.1}
-  - _id: platform-edge/x/-25/22/42
-    _center: {x: -25.12, y: 1.2, z: 32}
-    _size: {x: 0.24, y: 2.4, z: 20.1}
-  - _id: platform-edge/x/-25/44/89
-    _center: {x: -25.12, y: 1.2, z: 66.5}
-    _size: {x: 0.24, y: 2.4, z: 45.1}
-  - _id: platform-edge/x/-12/-19/-1
-    _center: {x: -12.12, y: 1.2, z: -10}
-    _size: {x: 0.24, y: 2.4, z: 18.1}
-  - _id: platform-edge/x/-11/-40/-20
-    _center: {x: -11.12, y: 1.2, z: -30}
-    _size: {x: 0.24, y: 2.4, z: 20.1}
-  - _id: platform-edge/x/-5/0/6
-    _center: {x: -4.88, y: 1.2, z: 3}
-    _size: {x: 0.24, y: 2.4, z: 6.1}
-  - _id: platform-edge/x/-5/14/20
-    _center: {x: -4.88, y: 1.2, z: 17}
-    _size: {x: 0.24, y: 2.4, z: 6.1}
-  - _id: platform-edge/x/-5/22/28
-    _center: {x: -4.88, y: 1.2, z: 25}
-    _size: {x: 0.24, y: 2.4, z: 6.1}
-  - _id: platform-edge/x/-5/36/42
-    _center: {x: -4.88, y: 1.2, z: 39}
-    _size: {x: 0.24, y: 2.4, z: 6.1}
-  - _id: platform-edge/x/-4/-20/-19
-    _center: {x: -4.12, y: 1.2, z: -19.5}
-    _size: {x: 0.24, y: 2.4, z: 1.1}
-  - _id: platform-edge/x/-4/-1/6
-    _center: {x: -4.12, y: 1.2, z: 2.5}
-    _size: {x: 0.24, y: 2.4, z: 7.1}
-  - _id: platform-edge/x/-4/14/28
-    _center: {x: -4.12, y: 1.2, z: 21}
-    _size: {x: 0.24, y: 2.4, z: 14.1}
-  - _id: platform-edge/x/-4/36/44
-    _center: {x: -4.12, y: 1.2, z: 40}
-    _size: {x: 0.24, y: 2.4, z: 8.1}
-  - _id: platform-edge/x/4/-20/-19
-    _center: {x: 4.12, y: 1.2, z: -19.5}
-    _size: {x: 0.24, y: 2.4, z: 1.1}
-  - _id: platform-edge/x/4/-1/6
-    _center: {x: 4.12, y: 1.2, z: 2.5}
-    _size: {x: 0.24, y: 2.4, z: 7.1}
-  - _id: platform-edge/x/4/14/28
-    _center: {x: 4.12, y: 1.2, z: 21}
-    _size: {x: 0.24, y: 2.4, z: 14.1}
-  - _id: platform-edge/x/4/36/44
-    _center: {x: 4.12, y: 1.2, z: 40}
-    _size: {x: 0.24, y: 2.4, z: 8.1}
-  - _id: platform-edge/x/5/0/6
-    _center: {x: 4.88, y: 1.2, z: 3}
-    _size: {x: 0.24, y: 2.4, z: 6.1}
-  - _id: platform-edge/x/5/14/20
-    _center: {x: 4.88, y: 1.2, z: 17}
-    _size: {x: 0.24, y: 2.4, z: 6.1}
-  - _id: platform-edge/x/5/22/28
-    _center: {x: 4.88, y: 1.2, z: 25}
-    _size: {x: 0.24, y: 2.4, z: 6.1}
-  - _id: platform-edge/x/5/36/42
-    _center: {x: 4.88, y: 1.2, z: 39}
-    _size: {x: 0.24, y: 2.4, z: 6.1}
-  - _id: platform-edge/x/11/-40/-20
-    _center: {x: 11.12, y: 1.2, z: -30}
-    _size: {x: 0.24, y: 2.4, z: 20.1}
-  - _id: platform-edge/x/12/-19/-1
-    _center: {x: 12.12, y: 1.2, z: -10}
-    _size: {x: 0.24, y: 2.4, z: 18.1}
-  - _id: platform-edge/x/25/0/20
-    _center: {x: 25.12, y: 1.2, z: 10}
-    _size: {x: 0.24, y: 2.4, z: 20.1}
-  - _id: platform-edge/x/25/22/42
-    _center: {x: 25.12, y: 1.2, z: 32}
-    _size: {x: 0.24, y: 2.4, z: 20.1}
-  - _id: platform-edge/x/25/44/89
-    _center: {x: 25.12, y: 1.2, z: 66.5}
-    _size: {x: 0.24, y: 2.4, z: 45.1}
-  - _id: platform-edge/z/-40/-11/11
-    _center: {x: 0, y: 1.2, z: -40.12}
-    _size: {x: 22.1, y: 2.4, z: 0.24}
-  - _id: platform-edge/z/-20/-11/-4
-    _center: {x: -7.5, y: 1.2, z: -19.88}
-    _size: {x: 7.1, y: 2.4, z: 0.24}
-  - _id: platform-edge/z/-20/4/11
-    _center: {x: 7.5, y: 1.2, z: -19.88}
-    _size: {x: 7.1, y: 2.4, z: 0.24}
-  - _id: platform-edge/z/-19/-12/-4
-    _center: {x: -8, y: 1.2, z: -19.12}
-    _size: {x: 8.1, y: 2.4, z: 0.24}
-  - _id: platform-edge/z/-19/4/12
-    _center: {x: 8, y: 1.2, z: -19.12}
-    _size: {x: 8.1, y: 2.4, z: 0.24}
-  - _id: platform-edge/z/-1/-12/-4
-    _center: {x: -8, y: 1.2, z: -0.88}
-    _size: {x: 8.1, y: 2.4, z: 0.24}
-  - _id: platform-edge/z/-1/4/12
-    _center: {x: 8, y: 1.2, z: -0.88}
-    _size: {x: 8.1, y: 2.4, z: 0.24}
-  - _id: platform-edge/z/0/-25/-5
-    _center: {x: -15, y: 1.2, z: -0.12}
-    _size: {x: 20.1, y: 2.4, z: 0.24}
-  - _id: platform-edge/z/0/5/25
-    _center: {x: 15, y: 1.2, z: -0.12}
-    _size: {x: 20.1, y: 2.4, z: 0.24}
-  - _id: platform-edge/z/6/-5/-4
-    _center: {x: -4.5, y: 1.2, z: 5.88}
-    _size: {x: 1.1, y: 2.4, z: 0.24}
-  - _id: platform-edge/z/6/4/5
-    _center: {x: 4.5, y: 1.2, z: 5.88}
-    _size: {x: 1.1, y: 2.4, z: 0.24}
-  - _id: platform-edge/z/14/-5/-4
-    _center: {x: -4.5, y: 1.2, z: 14.12}
-    _size: {x: 1.1, y: 2.4, z: 0.24}
-  - _id: platform-edge/z/14/4/5
-    _center: {x: 4.5, y: 1.2, z: 14.12}
-    _size: {x: 1.1, y: 2.4, z: 0.24}
-  - _id: platform-edge/z/20/-25/-5
-    _center: {x: -15, y: 1.2, z: 20.12}
-    _size: {x: 20.1, y: 2.4, z: 0.24}
-  - _id: platform-edge/z/20/5/25
-    _center: {x: 15, y: 1.2, z: 20.12}
-    _size: {x: 20.1, y: 2.4, z: 0.24}
-  - _id: platform-edge/z/22/-25/-5
-    _center: {x: -15, y: 1.2, z: 21.88}
-    _size: {x: 20.1, y: 2.4, z: 0.24}
-  - _id: platform-edge/z/22/5/25
-    _center: {x: 15, y: 1.2, z: 21.88}
-    _size: {x: 20.1, y: 2.4, z: 0.24}
-  - _id: platform-edge/z/28/-5/-4
-    _center: {x: -4.5, y: 1.2, z: 27.88}
-    _size: {x: 1.1, y: 2.4, z: 0.24}
-  - _id: platform-edge/z/28/4/5
-    _center: {x: 4.5, y: 1.2, z: 27.88}
-    _size: {x: 1.1, y: 2.4, z: 0.24}
-  - _id: platform-edge/z/36/-5/-4
-    _center: {x: -4.5, y: 1.2, z: 36.12}
-    _size: {x: 1.1, y: 2.4, z: 0.24}
-  - _id: platform-edge/z/36/4/5
-    _center: {x: 4.5, y: 1.2, z: 36.12}
-    _size: {x: 1.1, y: 2.4, z: 0.24}
-  - _id: platform-edge/z/42/-25/-5
-    _center: {x: -15, y: 1.2, z: 42.12}
-    _size: {x: 20.1, y: 2.4, z: 0.24}
-  - _id: platform-edge/z/42/5/25
-    _center: {x: 15, y: 1.2, z: 42.12}
-    _size: {x: 20.1, y: 2.4, z: 0.24}
-  - _id: platform-edge/z/44/-25/-4
-    _center: {x: -14.5, y: 1.2, z: 43.88}
-    _size: {x: 21.1, y: 2.4, z: 0.24}
-  - _id: platform-edge/z/44/4/25
-    _center: {x: 14.5, y: 1.2, z: 43.88}
-    _size: {x: 21.1, y: 2.4, z: 0.24}
-  - _id: platform-edge/z/89/-25/25
-    _center: {x: 0, y: 1.2, z: 89.12}
-    _size: {x: 50.1, y: 2.4, z: 0.24}
+    _center: {x: 0, y: 3.7, z: 85}
+    _size: {x: 11, y: 7.4, z: 7}
   - _id: relay-north-assembly-jamb--1
     _center: {x: -4.8, y: 2.1, z: -4.1}
     _size: {x: 1.7, y: 4.2, z: 2.9}
@@ -309,8 +195,8 @@ MonoBehaviour:
     _center: {x: 3.5, y: 2.2, z: -22}
     _size: {x: 1.3, y: 4.4, z: 1.5}
   - _id: shield-east-sorting-service
-    _center: {x: -7.8, y: 2, z: 41}
-    _size: {x: 2.2, y: 4, z: 1.8}
+    _center: {x: -9, y: 1.9, z: 41}
+    _size: {x: 2.2, y: 3.8, z: 1.6}
   - _id: shield-east-reject-bin
     _center: {x: -7.7, y: 1.2, z: 26.3}
     _size: {x: 2.9, y: 2.4, z: 3}
@@ -318,8 +204,8 @@ MonoBehaviour:
     _center: {x: -9.2, y: 1.9, z: 24.2}
     _size: {x: 2.2, y: 3.8, z: 1.8}
   - _id: hauler-west-ruptured-hull
-    _center: {x: 8.1, y: 1.5, z: 35.8}
-    _size: {x: 4, y: 3, z: 5.8}
+    _center: {x: 8.4, y: 1.7, z: 36.8}
+    _size: {x: 4, y: 3.4, z: 4.4}
   - _id: hauler-southwest-scrap
     _center: {x: 8.5, y: 0.5, z: 27.2}
     _size: {x: 3.6, y: 1, z: 3.5}
@@ -357,8 +243,8 @@ MonoBehaviour:
     _center: {x: -22, y: 2, z: 79.5}
     _size: {x: 3, y: 4, z: 1.8}
   - _id: custodian-wing-service/-1/84
-    _center: {x: -22, y: 2, z: 85.5}
-    _size: {x: 3, y: 4, z: 1.8}
+    _center: {x: -22, y: 2.5, z: 84}
+    _size: {x: 3, y: 5, z: 2}
   - _id: spine-utility/-1/-0.2
     _center: {x: -3.35, y: 2, z: -0.2}
     _size: {x: 0.8, y: 4, z: 1.2}
@@ -399,8 +285,8 @@ MonoBehaviour:
     _center: {x: 22, y: 2, z: 79.5}
     _size: {x: 3, y: 4, z: 1.8}
   - _id: custodian-wing-service/1/84
-    _center: {x: 22, y: 2, z: 85.5}
-    _size: {x: 3, y: 4, z: 1.8}
+    _center: {x: 22, y: 2.5, z: 84}
+    _size: {x: 3, y: 5, z: 2}
   - _id: spine-utility/1/-0.2
     _center: {x: 3.35, y: 2, z: -0.2}
     _size: {x: 0.8, y: 4, z: 1.2}
@@ -422,17 +308,335 @@ MonoBehaviour:
   - _id: shield-southwest-reject-bin
     _center: {x: -19, y: 1.2, z: 26}
     _size: {x: 2.9, y: 2.4, z: 3}
+  - _id: platform-edge/x/-26/5/13
+    _center: {x: -25.88, y: 1.2, z: 9.0}
+    _size: {x: 0.24, y: 2.4, z: 8.04}
+  - _id: platform-edge/x/-25/24/42
+    _center: {x: -24.88, y: 1.2, z: 33.0}
+    _size: {x: 0.24, y: 2.4, z: 18.04}
+  - _id: platform-edge/x/-25/48/61
+    _center: {x: -24.88, y: 1.2, z: 54.5}
+    _size: {x: 0.24, y: 2.4, z: 13.04}
+  - _id: platform-edge/x/-25/70/86
+    _center: {x: -24.88, y: 1.2, z: 78.0}
+    _size: {x: 0.24, y: 2.4, z: 16.04}
+  - _id: platform-edge/x/-24/1/5
+    _center: {x: -23.88, y: 1.2, z: 3.0}
+    _size: {x: 0.24, y: 2.4, z: 4.04}
+  - _id: platform-edge/x/-24/13/19
+    _center: {x: -23.88, y: 1.2, z: 16.0}
+    _size: {x: 0.24, y: 2.4, z: 6.04}
+  - _id: platform-edge/x/-21/45/48
+    _center: {x: -20.88, y: 1.2, z: 46.5}
+    _size: {x: 0.24, y: 2.4, z: 3.04}
+  - _id: platform-edge/x/-21/61/63
+    _center: {x: -20.88, y: 1.2, z: 62.0}
+    _size: {x: 0.24, y: 2.4, z: 2.04}
+  - _id: platform-edge/x/-21/66/70
+    _center: {x: -20.88, y: 1.2, z: 68.0}
+    _size: {x: 0.24, y: 2.4, z: 4.04}
+  - _id: platform-edge/x/-21/86/87
+    _center: {x: -20.88, y: 1.2, z: 86.5}
+    _size: {x: 0.24, y: 2.4, z: 1.04}
+  - _id: platform-edge/x/-16/19/24
+    _center: {x: -15.88, y: 1.2, z: 21.5}
+    _size: {x: 0.24, y: 2.4, z: 5.04}
+  - _id: platform-edge/x/-11/-18/-5
+    _center: {x: -10.88, y: 1.2, z: -11.5}
+    _size: {x: 0.24, y: 2.4, z: 13.04}
+  - _id: platform-edge/x/-11/19/24
+    _center: {x: -11.12, y: 1.2, z: 21.5}
+    _size: {x: 0.24, y: 2.4, z: 5.04}
+  - _id: platform-edge/x/-10/-39/-24
+    _center: {x: -9.88, y: 1.2, z: -31.5}
+    _size: {x: 0.24, y: 2.4, z: 15.04}
+  - _id: platform-edge/x/-9/87/89
+    _center: {x: -8.88, y: 1.2, z: 88.0}
+    _size: {x: 0.24, y: 2.4, z: 2.04}
+  - _id: platform-edge/x/-7/-5/-2
+    _center: {x: -6.88, y: 1.2, z: -3.5}
+    _size: {x: 0.24, y: 2.4, z: 3.04}
+  - _id: platform-edge/x/-7/1/6
+    _center: {x: -7.12, y: 1.2, z: 3.5}
+    _size: {x: 0.24, y: 2.4, z: 5.04}
+  - _id: platform-edge/x/-7/14/19
+    _center: {x: -7.12, y: 1.2, z: 16.5}
+    _size: {x: 0.24, y: 2.4, z: 5.04}
+  - _id: platform-edge/x/-5/-24/-18
+    _center: {x: -4.88, y: 1.2, z: -21.0}
+    _size: {x: 0.24, y: 2.4, z: 6.04}
+  - _id: platform-edge/x/-5/24/29
+    _center: {x: -5.12, y: 1.2, z: 26.5}
+    _size: {x: 0.24, y: 2.4, z: 5.04}
+  - _id: platform-edge/x/-5/35/42
+    _center: {x: -5.12, y: 1.2, z: 38.5}
+    _size: {x: 0.24, y: 2.4, z: 7.04}
+  - _id: platform-edge/x/-4/-2/6
+    _center: {x: -3.88, y: 1.2, z: 2.0}
+    _size: {x: 0.24, y: 2.4, z: 8.04}
+  - _id: platform-edge/x/-4/14/29
+    _center: {x: -3.88, y: 1.2, z: 21.5}
+    _size: {x: 0.24, y: 2.4, z: 15.04}
+  - _id: platform-edge/x/-4/35/45
+    _center: {x: -3.88, y: 1.2, z: 40.0}
+    _size: {x: 0.24, y: 2.4, z: 10.04}
+  - _id: platform-edge/x/-4/63/66
+    _center: {x: -3.88, y: 1.2, z: 64.5}
+    _size: {x: 0.24, y: 2.4, z: 3.04}
+  - _id: platform-edge/x/4/-2/6
+    _center: {x: 3.88, y: 1.2, z: 2.0}
+    _size: {x: 0.24, y: 2.4, z: 8.04}
+  - _id: platform-edge/x/4/14/29
+    _center: {x: 3.88, y: 1.2, z: 21.5}
+    _size: {x: 0.24, y: 2.4, z: 15.04}
+  - _id: platform-edge/x/4/35/45
+    _center: {x: 3.88, y: 1.2, z: 40.0}
+    _size: {x: 0.24, y: 2.4, z: 10.04}
+  - _id: platform-edge/x/4/63/66
+    _center: {x: 3.88, y: 1.2, z: 64.5}
+    _size: {x: 0.24, y: 2.4, z: 3.04}
+  - _id: platform-edge/x/5/-24/-18
+    _center: {x: 4.88, y: 1.2, z: -21.0}
+    _size: {x: 0.24, y: 2.4, z: 6.04}
+  - _id: platform-edge/x/6/2/6
+    _center: {x: 6.12, y: 1.2, z: 4.0}
+    _size: {x: 0.24, y: 2.4, z: 4.04}
+  - _id: platform-edge/x/6/14/19
+    _center: {x: 6.12, y: 1.2, z: 16.5}
+    _size: {x: 0.24, y: 2.4, z: 5.04}
+  - _id: platform-edge/x/6/23/29
+    _center: {x: 6.12, y: 1.2, z: 26.0}
+    _size: {x: 0.24, y: 2.4, z: 6.04}
+  - _id: platform-edge/x/6/35/39
+    _center: {x: 6.12, y: 1.2, z: 37.0}
+    _size: {x: 0.24, y: 2.4, z: 4.04}
+  - _id: platform-edge/x/7/-3/-2
+    _center: {x: 6.88, y: 1.2, z: -2.5}
+    _size: {x: 0.24, y: 2.4, z: 1.04}
+  - _id: platform-edge/x/8/-18/-14
+    _center: {x: 7.88, y: 1.2, z: -16.0}
+    _size: {x: 0.24, y: 2.4, z: 4.04}
+  - _id: platform-edge/x/9/87/89
+    _center: {x: 8.88, y: 1.2, z: 88.0}
+    _size: {x: 0.24, y: 2.4, z: 2.04}
+  - _id: platform-edge/x/10/-39/-24
+    _center: {x: 9.88, y: 1.2, z: -31.5}
+    _size: {x: 0.24, y: 2.4, z: 15.04}
+  - _id: platform-edge/x/11/-1/2
+    _center: {x: 11.12, y: 1.2, z: 0.5}
+    _size: {x: 0.24, y: 2.4, z: 3.04}
+  - _id: platform-edge/x/11/39/42
+    _center: {x: 11.12, y: 1.2, z: 40.5}
+    _size: {x: 0.24, y: 2.4, z: 3.04}
+  - _id: platform-edge/x/12/-14/-3
+    _center: {x: 11.88, y: 1.2, z: -8.5}
+    _size: {x: 0.24, y: 2.4, z: 11.04}
+  - _id: platform-edge/x/13/19/23
+    _center: {x: 13.12, y: 1.2, z: 21.0}
+    _size: {x: 0.24, y: 2.4, z: 4.04}
+  - _id: platform-edge/x/18/19/23
+    _center: {x: 17.88, y: 1.2, z: 21.0}
+    _size: {x: 0.24, y: 2.4, z: 4.04}
+  - _id: platform-edge/x/21/-1/2
+    _center: {x: 20.88, y: 1.2, z: 0.5}
+    _size: {x: 0.24, y: 2.4, z: 3.04}
+  - _id: platform-edge/x/21/45/46
+    _center: {x: 20.88, y: 1.2, z: 45.5}
+    _size: {x: 0.24, y: 2.4, z: 1.04}
+  - _id: platform-edge/x/21/60/63
+    _center: {x: 20.88, y: 1.2, z: 61.5}
+    _size: {x: 0.24, y: 2.4, z: 3.04}
+  - _id: platform-edge/x/21/66/70
+    _center: {x: 20.88, y: 1.2, z: 68.0}
+    _size: {x: 0.24, y: 2.4, z: 4.04}
+  - _id: platform-edge/x/21/86/87
+    _center: {x: 20.88, y: 1.2, z: 86.5}
+    _size: {x: 0.24, y: 2.4, z: 1.04}
+  - _id: platform-edge/x/24/39/42
+    _center: {x: 23.88, y: 1.2, z: 40.5}
+    _size: {x: 0.24, y: 2.4, z: 3.04}
+  - _id: platform-edge/x/25/2/19
+    _center: {x: 24.88, y: 1.2, z: 10.5}
+    _size: {x: 0.24, y: 2.4, z: 17.04}
+  - _id: platform-edge/x/25/23/39
+    _center: {x: 24.88, y: 1.2, z: 31.0}
+    _size: {x: 0.24, y: 2.4, z: 16.04}
+  - _id: platform-edge/x/25/46/60
+    _center: {x: 24.88, y: 1.2, z: 53.0}
+    _size: {x: 0.24, y: 2.4, z: 14.04}
+  - _id: platform-edge/x/25/70/86
+    _center: {x: 24.88, y: 1.2, z: 78.0}
+    _size: {x: 0.24, y: 2.4, z: 16.04}
+  - _id: platform-edge/z/-39/-10/10
+    _center: {x: 0.0, y: 1.2, z: -38.88}
+    _size: {x: 20.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/-24/-10/-5
+    _center: {x: -7.5, y: 1.2, z: -24.12}
+    _size: {x: 5.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/-24/5/10
+    _center: {x: 7.5, y: 1.2, z: -24.12}
+    _size: {x: 5.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/-18/-11/-5
+    _center: {x: -8.0, y: 1.2, z: -17.88}
+    _size: {x: 6.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/-18/5/8
+    _center: {x: 6.5, y: 1.2, z: -17.88}
+    _size: {x: 3.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/-14/8/12
+    _center: {x: 10.0, y: 1.2, z: -13.88}
+    _size: {x: 4.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/-5/-11/-7
+    _center: {x: -9.0, y: 1.2, z: -5.12}
+    _size: {x: 4.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/-3/7/12
+    _center: {x: 9.5, y: 1.2, z: -3.12}
+    _size: {x: 5.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/-2/-7/-4
+    _center: {x: -5.5, y: 1.2, z: -2.12}
+    _size: {x: 3.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/-2/4/7
+    _center: {x: 5.5, y: 1.2, z: -2.12}
+    _size: {x: 3.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/-1/11/21
+    _center: {x: 16.0, y: 1.2, z: -0.88}
+    _size: {x: 10.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/1/-24/-7
+    _center: {x: -15.5, y: 1.2, z: 1.12}
+    _size: {x: 17.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/2/6/11
+    _center: {x: 8.5, y: 1.2, z: 2.12}
+    _size: {x: 5.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/2/21/25
+    _center: {x: 23.0, y: 1.2, z: 2.12}
+    _size: {x: 4.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/5/-26/-24
+    _center: {x: -25.0, y: 1.2, z: 5.12}
+    _size: {x: 2.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/6/-7/-4
+    _center: {x: -5.5, y: 1.2, z: 6.12}
+    _size: {x: 3.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/6/4/6
+    _center: {x: 5.0, y: 1.2, z: 6.12}
+    _size: {x: 2.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/13/-26/-24
+    _center: {x: -25.0, y: 1.2, z: 12.88}
+    _size: {x: 2.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/14/-7/-4
+    _center: {x: -5.5, y: 1.2, z: 13.88}
+    _size: {x: 3.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/14/4/6
+    _center: {x: 5.0, y: 1.2, z: 13.88}
+    _size: {x: 2.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/19/-24/-16
+    _center: {x: -20.0, y: 1.2, z: 18.88}
+    _size: {x: 8.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/19/-11/-7
+    _center: {x: -9.0, y: 1.2, z: 18.88}
+    _size: {x: 4.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/19/6/13
+    _center: {x: 9.5, y: 1.2, z: 18.88}
+    _size: {x: 7.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/19/18/25
+    _center: {x: 21.5, y: 1.2, z: 18.88}
+    _size: {x: 7.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/23/6/13
+    _center: {x: 9.5, y: 1.2, z: 23.12}
+    _size: {x: 7.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/23/18/25
+    _center: {x: 21.5, y: 1.2, z: 23.12}
+    _size: {x: 7.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/24/-25/-16
+    _center: {x: -20.5, y: 1.2, z: 24.12}
+    _size: {x: 9.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/24/-11/-5
+    _center: {x: -8.0, y: 1.2, z: 24.12}
+    _size: {x: 6.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/29/-5/-4
+    _center: {x: -4.5, y: 1.2, z: 29.12}
+    _size: {x: 1.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/29/4/6
+    _center: {x: 5.0, y: 1.2, z: 29.12}
+    _size: {x: 2.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/35/-5/-4
+    _center: {x: -4.5, y: 1.2, z: 34.88}
+    _size: {x: 1.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/35/4/6
+    _center: {x: 5.0, y: 1.2, z: 34.88}
+    _size: {x: 2.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/39/6/11
+    _center: {x: 8.5, y: 1.2, z: 38.88}
+    _size: {x: 5.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/39/24/25
+    _center: {x: 24.5, y: 1.2, z: 38.88}
+    _size: {x: 1.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/42/-25/-5
+    _center: {x: -15.0, y: 1.2, z: 41.88}
+    _size: {x: 20.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/42/11/24
+    _center: {x: 17.5, y: 1.2, z: 41.88}
+    _size: {x: 13.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/45/-21/-4
+    _center: {x: -12.5, y: 1.2, z: 45.12}
+    _size: {x: 17.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/45/4/21
+    _center: {x: 12.5, y: 1.2, z: 45.12}
+    _size: {x: 17.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/46/21/25
+    _center: {x: 23.0, y: 1.2, z: 46.12}
+    _size: {x: 4.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/48/-25/-21
+    _center: {x: -23.0, y: 1.2, z: 48.12}
+    _size: {x: 4.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/60/21/25
+    _center: {x: 23.0, y: 1.2, z: 59.88}
+    _size: {x: 4.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/61/-25/-21
+    _center: {x: -23.0, y: 1.2, z: 60.88}
+    _size: {x: 4.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/63/-21/-4
+    _center: {x: -12.5, y: 1.2, z: 62.88}
+    _size: {x: 17.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/63/4/21
+    _center: {x: 12.5, y: 1.2, z: 62.88}
+    _size: {x: 17.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/66/-21/-4
+    _center: {x: -12.5, y: 1.2, z: 66.12}
+    _size: {x: 17.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/66/4/21
+    _center: {x: 12.5, y: 1.2, z: 66.12}
+    _size: {x: 17.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/70/-25/-21
+    _center: {x: -23.0, y: 1.2, z: 70.12}
+    _size: {x: 4.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/70/21/25
+    _center: {x: 23.0, y: 1.2, z: 70.12}
+    _size: {x: 4.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/86/-25/-21
+    _center: {x: -23.0, y: 1.2, z: 85.88}
+    _size: {x: 4.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/86/21/25
+    _center: {x: 23.0, y: 1.2, z: 85.88}
+    _size: {x: 4.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/87/-21/-9
+    _center: {x: -15.0, y: 1.2, z: 86.88}
+    _size: {x: 12.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/87/9/21
+    _center: {x: 15.0, y: 1.2, z: 86.88}
+    _size: {x: 12.04, y: 2.4, z: 0.24}
+  - _id: platform-edge/z/89/-9/9
+    _center: {x: 0.0, y: 1.2, z: 88.88}
+    _size: {x: 18.04, y: 2.4, z: 0.24}
   _route:
   - {x: 0, y: 0, z: -30}
   - {x: 0, y: 0, z: -10}
   - {x: 0, y: 0, z: 10}
   - {x: -15, y: 0, z: 10}
-  - {x: 0, y: 0, z: 10}
-  - {x: 15, y: 0, z: 10}
-  - {x: 0, y: 0, z: 10}
-  - {x: 0, y: 0, z: 32}
+  - {x: -13.5, y: 0, z: 10}
+  - {x: -13.5, y: 0, z: 32}
   - {x: -15, y: 0, z: 32}
   - {x: 0, y: 0, z: 32}
+  - {x: 0, y: 0, z: 10}
+  - {x: 15, y: 0, z: 10}
   - {x: 15, y: 0, z: 32}
   - {x: 0, y: 0, z: 32}
   - {x: -7.5, y: 0, z: 32}
